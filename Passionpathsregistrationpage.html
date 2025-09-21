@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Passion Paths Registration</title>
+<style>
+/* Base styling */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body{background:#FEFEFE;color:#535F80;display:flex;flex-direction:column;min-height:100vh;}
+header{background:#051747;padding:1.5rem 2rem;text-align:center;color:#FEFEFE;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+header h1{font-size:2rem;font-weight:bold;margin-bottom:0.5rem;color:#E7E9F0;}
+header p{font-size:1rem;color:#21e6c1;letter-spacing:1px;}
+.form-container{display:flex;flex-direction:column;align-items:center;padding:2rem;max-width:600px;margin:2rem auto;width:92%;flex:1;}
+.form-card{background:#E7E9F0;padding:2rem;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.15);width:100%;}
+.form-card h2{text-align:center;margin-bottom:1rem;color:#081F62;}
+label{display:block;margin-bottom:0.3rem;font-weight:600;color:#333;}
+input,textarea,select,button{width:100%;padding:0.8rem;margin-bottom:1rem;border-radius:8px;font-size:1rem;outline:none;border:1px solid #ccc;transition:all 0.25s ease;}
+input:focus,textarea:focus,select:focus{border-color:#21e6c1;}
+button{border:none;cursor:pointer;font-weight:600;transition:0.2s;background:linear-gradient(145deg,#081F62,#051747);color:#FEFEFE;}
+button:hover{transform:scale(1.02);}
+footer{background:#051747;color:#FEFEFE;text-align:center;padding:1.2rem;margin-top:1.2rem;font-size:0.95rem;}
+footer a{color:#21e6c1;text-decoration:none;margin:0 10px;font-weight:500;}
+footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌐 Internship & Training Portal</h1>
+  <p>Passion Paths Registration</p>
+</header>
+
+<!-- PASSION PATHS REGISTRATION FORM -->
+<div class="form-container" id="passionRegistration">
+  <div class="form-card">
+    <h2>Passion Paths Registration</h2>
+    <form id="passionRegForm">
+      <label>CIN Number</label>
+      <input type="text" id="pp_cin" placeholder="Enter CIN Number" required>
+
+      <label>Full Name</label>
+      <input type="text" id="pp_name" placeholder="Enter your full name" required>
+
+      <label>Email</label>
+      <input type="email" id="pp_email" placeholder="Enter your email" required>
+
+      <label>Passion Area</label>
+      <select id="pp_area" required>
+        <option value="">-- Select Passion Area --</option>
+        <option value="art">Art & Creativity</option>
+        <option value="sports">Sports</option>
+        <option value="technology">Technology</option>
+        <option value="entrepreneurship">Entrepreneurship</option>
+        <option value="others">Others</option>
+      </select>
+
+      <label>Skills</label>
+      <input type="text" id="pp_skills" placeholder="Enter your skills" required>
+
+      <label>Password</label>
+      <input type="password" id="pp_password" placeholder="Enter password" required>
+
+      <button type="submit">Register & Continue</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  © 2025 Internship & Training Portal | All Rights Reserved  
+  <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+</footer>
+
+</body>
+</html>
+
