@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placement Cell Dashboard</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
+body{background:#FEFEFE;color:#535F80;display:flex;flex-direction:column;min-height:100vh;}
+.header{text-align:center;background:#051747;padding:15px 30px;color:#FEFEFE;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+.header h1{margin:0;font-size:30px;font-weight:bold;color:#E7E9F0;}
+.menu{text-align:center;margin-top:10px;}
+.menu button{font-size:13px;font-weight:600;padding:8px 16px;margin:5px;border:none;border-radius:6px;background:#081F62;color:#FEFEFE;cursor:pointer;transition:0.3s;}
+.menu button:hover{background:#21e6c1;color:#051747;}
+h2{color:#081F62;margin-top:30px;padding-left:20px;}
+.posts-container{display:flex;flex-wrap:wrap;gap:20px;padding:20px;justify-content:center;}
+.post-card{width:220px;background:#E7E9F0;border-radius:15px;border:2px solid #ccc;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,0.1);position:relative;font-size:13px;display:flex;flex-direction:column;transition:transform 0.3s ease,box-shadow 0.3s ease;}
+.post-card:hover{background:linear-gradient(145deg,#081F62,#051747);transform:translateY(-6px) scale(1.02);box-shadow:0 10px 25px rgba(0,0,0,0.25);}
+.post-card:hover .role,.post-card:hover .card-title,.post-card:hover .card-detail{color:#FEFEFE;}
+.role{color:#21e6c1;font-weight:bold;margin-bottom:8px;font-size:14px;}
+.card-title{font-weight:bold;font-size:15px;margin-bottom:6px;color:#081F62;}
+.card-detail{margin-bottom:5px;font-size:13px;color:#535F80;}
+.badge{position:absolute;top:8px;right:8px;padding:4px 7px;border-radius:4px;font-size:11px;color:white;font-weight:600;}
+.badge.verified{background-color:#27ae60;}
+.badge.unverified{background-color:#e74c3c;}
+.post-actions{margin-top:auto;display:flex;justify-content:space-between;gap:8px;}
+.post-actions button{flex:1;padding:6px;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:0.3s;}
+.approve-btn{background:#21e6c1;color:#051747;}
+.approve-btn:hover{background:#16c79a;}
+.delete-btn{background:#e74c3c;color:#fff;}
+.delete-btn:hover{background:#c0392b;}
+.push-button{display:none;background:#21e6c1;color:#051747;padding:10px 20px;border:none;border-radius:8px;cursor:pointer;font-size:14px;font-weight:bold;margin:20px auto;display:block;}
+.push-button:hover{background:#16c79a;}
+table{width:95%;margin:20px auto;border-collapse:collapse;background-color:white;border-radius:5px;font-size:12px;overflow:hidden;}
+th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;}
+th{background-color:#081F62;color:white;}
+.cin-checker{padding:0 20px 30px;}
+.cin-checker input{padding:6px;font-size:13px;width:280px;margin-right:10px;border-radius:4px;border:1px solid #ccc;}
+.cin-checker button{padding:6px 14px;font-size:13px;background-color:#21e6c1;border:none;color:#051747;border-radius:5px;cursor:pointer;font-weight:600;}
+.cin-result{margin-top:10px;font-weight:bold;font-size:14px;}
+footer{background:#051747;color:#FEFEFE;text-align:center;padding:1.2rem;margin-top:auto;font-size:0.95rem;}
+footer a{color:#21e6c1;text-decoration:none;margin:0 10px;font-weight:500;}
+footer a:hover{text-decoration:underline;}
+/* Modals */
+.modal-bg{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;z-index:3000;}
+.modal-content{background:#E7E9F0;padding:2rem;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.3);width:90%;max-width:400px;text-align:center;}
+.modal-content h2{margin-bottom:1rem;color:#081F62;}
+.modal-content input{margin-bottom:0.8rem;padding:8px;border-radius:5px;border:1px solid #ccc;width:90%;}
+.modal-content button{width:100%;margin-top:0.5rem;padding:8px;border:none;background:#081F62;color:#FEFEFE;border-radius:5px;cursor:pointer;transition:0.3s;}
+.modal-content button:hover{background:#21e6c1;color:#051747;}
+/* Profile Modal */
+.profile-info{margin-top:1rem;text-align:left;font-size:14px;line-height:1.6;color:#081F62;}
+.profile-info strong{color:#051747;}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>📊 Placement Cell Dashboard</h1>
+  <div class="menu">
+    <button onclick="scrollToSection('postsContainer')">Company Posts</button>
+    <button onclick="scrollToSection('cinChecker')">CIN Verification</button>
+    <button onclick="scrollToSection('placedStudentsTable')">Placed Students</button>
+    <button onclick="scrollToSection('unplacedStudentsTable')">Unplaced Students</button>
+    <button onclick="openProfile()">Profile</button>
+    <button onclick="logout()">Logout</button>
+  </div>
+</div>
+
+<!-- CIN Verification -->
+<div class="cin-checker" id="cinChecker">
+  <h2>🔍 Check Company Verification by CIN</h2>
+  <input type="text" id="cinInput" placeholder="Enter CIN number here..." />
+  <button onclick="checkCIN()">Check Verification</button>
+  <div class="cin-result" id="cinResult"></div>
+</div>
+
+<!-- Company Posts -->
+<h2>📝 Internship Posts</h2>
+<div class="posts-container" id="postsContainer">
+  <div class="post-card" data-cin="U12345MH2020PTC123456">
+    <div class="role">Frontend Developer</div>
+    <div class="card-title">ABC Tech Pvt Ltd</div>
+    <div class="card-detail"><strong>Skills:</strong> ReactJS, Node.js</div>
+    <div class="card-detail"><strong>Duration:</strong> 6 months</div>
+    <div class="card-detail"><strong>Stipend:</strong> ₹10,000/month</div>
+    <div class="card-detail"><strong>Mode:</strong> Remote</div>
+    <div class="card-detail"><strong>CIN:</strong> U12345MH2020PTC123456</div>
+    <div class="post-actions">
+      <button class="approve-btn" onclick="approvePost(this)">Approve</button>
+      <button class="delete-btn" onclick="deletePost(this)">Delete</button>
+    </div>
+  </div>
+
+  <div class="post-card" data-cin="U98765DL2019PLC987654">
+    <div class="role">Data Analyst Intern</div>
+    <div class="card-title">GreenSoft Ltd</div>
+    <div class="card-detail"><strong>Skills:</strong> Python, ML</div>
+    <div class="card-detail"><strong>Duration:</strong> 3 months</div>
+    <div class="card-detail"><strong>Stipend:</strong> None</div>
+    <div class="card-detail"><strong>Mode:</strong> On-site</div>
+    <div class="card-detail"><strong>CIN:</strong> U98765DL2019PLC987654</div>
+    <div class="post-actions">
+      <button class="approve-btn" onclick="approvePost(this)">Approve</button>
+      <button class="delete-btn" onclick="deletePost(this)">Delete</button>
+    </div>
+  </div>
+
+  <div class="post-card" data-cin="">
+    <div class="role">Web Designer</div>
+    <div class="card-title">StartupX</div>
+    <div class="card-detail"><strong>Skills:</strong> HTML, CSS, JS</div>
+    <div class="card-detail"><strong>Duration:</strong> 2 months</div>
+    <div class="card-detail"><strong>Stipend:</strong> ₹3,000/month</div>
+    <div class="card-detail"><strong>Mode:</strong> Hybrid</div>
+    <div class="card-detail"><strong>CIN:</strong> Not Provided</div>
+    <div class="post-actions">
+      <button class="approve-btn" onclick="approvePost(this)">Approve</button>
+      <button class="delete-btn" onclick="deletePost(this)">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Push Approved Posts Button -->
+<button class="push-button" id="pushButton" onclick="pushToPortal()">🚀 Push Approved Posts to Student Portal</button>
+
+<!-- Placed Students -->
+<h2 id="placedStudentsTable">🎓 Placed Students</h2>
+<table>
+  <thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Placement Status</th></tr></thead>
+  <tbody>
+    <tr><td>John Doe</td><td>ABC Tech</td><td>Frontend Developer</td><td>✔ Placed</td></tr>
+    <tr><td>Jane Smith</td><td>StartupX</td><td>Web Designer</td><td>✔ Placed</td></tr>
+  </tbody>
+</table>
+
+<!-- Unplaced Students -->
+<h2 id="unplacedStudentsTable">📉 Unplaced Students</h2>
+<table>
+  <thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Placement Status</th></tr></thead>
+  <tbody>
+    <tr><td>Emma Wilson</td><td>Unemployed</td><td>Unassigned</td><td>❌ Unplaced</td></tr>
+    <tr><td>Olivia Brown</td><td>Unemployed</td><td>Unassigned</td><td>❌ Unplaced</td></tr>
+  </tbody>
+</table>
+
+<footer>
+© 2025 Internship & Training Portal | All Rights Reserved  
+<br>
+<a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+</footer>
+
+<!-- Login/Signup Modal -->
+<div class="modal-bg" id="authModal">
+  <div class="modal-content">
+    <h2 id="authTitle">Login</h2>
+    <input type="text" id="modalName" placeholder="Enter Name" required>
+    <input type="email" id="modalEmail" placeholder="Enter Email" required>
+    <button id="modalProceed">Proceed</button>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<div class="modal-bg" id="profileModal">
+  <div class="modal-content">
+    <h2>👤 Profile</h2>
+    <div class="profile-info">
+      <p><strong>Name:</strong> Dr. Ramesh Kumar</p>
+      <p><strong>Email:</strong> ramesh.kumar@college.edu</p>
+      <p><strong>Role:</strong> Placement Cell Faculty</p>
+      <p><strong>Contact:</strong> +91 98765 43210</p>
+    </div>
+    <button onclick="closeProfile()">Close</button>
+  </div>
+</div>
+
+<script>
+function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+// CIN Verification
+function checkCIN(){
+  const cinInput=document.getElementById("cinInput").value.trim();
+  const resultDiv=document.getElementById("cinResult");
+  if(cinInput===""){resultDiv.textContent="❌ Please enter a CIN number.";resultDiv.style.color="#e74c3c";return;}
+  const cards=document.querySelectorAll(".post-card");
+  let found=false;
+  cards.forEach(card=>{
+    const cardCIN=card.getAttribute("data-cin");
+    let existingBadge=card.querySelector(".badge");
+    if(existingBadge) existingBadge.remove();
+    if(cardCIN===cinInput && cardCIN!==""){card.innerHTML+='<div class="badge verified">Verified</div>';found=true;}
+  });
+  if(found){resultDiv.textContent="✔ CIN Verified!";resultDiv.style.color="#27ae60";}
+  else{resultDiv.textContent="❌ CIN not found.";resultDiv.style.color="#e74c3c";}
+}
+
+// Approve/Delete Logic
+let approvedCount=0;
+function approvePost(btn){
+  const card=btn.closest(".post-card");
+  if(!card.classList.contains("approved")){
+    card.classList.add("approved");
+    btn.disabled=true;btn.textContent="Approved";
+    approvedCount++;
+    document.getElementById("pushButton").style.display="block";
+  }
+}
+function deletePost(btn){
+  const card=btn.closest(".post-card");
+  card.remove();
+}
+
+// Push to Portal
+function pushToPortal(){
+  alert("🚀 Approved posts pushed to Student Portal!");
+  document.getElementById("pushButton").style.display="none";
+  approvedCount=0;
+}
+
+// Logout Modal
+function logout(){
+  document.getElementById("authModal").style.display="flex";
+  document.getElementById("authTitle").innerText="Login";
+}
+
+// Modal Proceed
+document.getElementById("modalProceed").addEventListener("click",()=>{
+  const mode=document.getElementById("authTitle").innerText;
+  const name=document.getElementById("modalName").value.trim();
+  const email=document.getElementById("modalEmail").value.trim();
+  if(name===""||email===""){alert("Please fill all details.");return;}
+  document.getElementById("authModal").style.display="none";
+  document.getElementById("modalName").value="";
+  document.getElementById("modalEmail").value="";
+  if(mode==="Login"){alert("Logged in!");}else{alert("Signup proceed!");}
+});
+
+// Profile Modal
+function openProfile(){document.getElementById("profileModal").style.display="flex";}
+function closeProfile(){document.getElementById("profileModal").style.display="none";}
+</script>
+</body>
+</html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Internship & Placement Portal</title>
+<style>
+/* Base */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body{background:#FEFEFE;color:#535F80;display:flex;flex-direction:column;min-height:100vh;}
+header{background:#051747;padding:1.5rem 2rem;text-align:center;color:#FEFEFE;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+header h1{font-size:2rem;font-weight:bold;margin-bottom:0.5rem;color:#E7E9F0;}
+header p{font-size:1rem;color:#21e6c1;letter-spacing:1px;}
+.container{flex:1;display:flex;flex-direction:column;align-items:center;padding:3rem 2rem;text-align:center;}
+/* Main cards 2x3 */
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;width:100%;max-width:1000px;margin-top:2rem;}
+.card{background:#E7E9F0;padding:2rem 1.5rem;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,0.12);transition:all 0.3s ease;cursor:pointer;text-align:center;min-height:200px;}
+.card span.symbol{font-size:2.5rem;display:block;margin-bottom:0.8rem;color:#081F62;}
+.card h2{font-size:1.6rem;color:#081F62;margin-bottom:1rem;}
+.card p{font-size:1rem;color:#535F80;line-height:1.4;}
+.card:hover{background:linear-gradient(145deg,#081F62,#051747);transform:translateY(-8px) scale(1.02);box-shadow:0 12px 30px rgba(0,0,0,0.25);}
+.card:hover h2,.card:hover p,.card:hover span.symbol{color:#FEFEFE;}
+
+/* shared containers */
+.form-container,.dashboard-container,.logout-container{display:flex;flex-direction:column;align-items:center;padding:2rem;max-width:900px;margin:2rem auto;width:92%;flex:1;position:relative;}
+.form-card,.dashboard-card{background:#E7E9F0;padding:2rem;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.15);width:100%;margin-bottom:1.4rem;}
+.form-card h2,.dashboard-card h2{text-align:center;margin-bottom:1rem;color:#081F62;}
+label{display:block;margin-bottom:0.3rem;font-weight:600;color:#333;}
+input,textarea,select,button{width:100%;padding:0.8rem;margin-bottom:1rem;border-radius:8px;font-size:1rem;outline:none;border:1px solid #ccc;transition:all 0.25s ease;}
+input:focus,textarea:focus,select:focus{border-color:#21e6c1;}
+button{border:none;cursor:pointer;font-weight:600;transition:0.2s;background:linear-gradient(145deg,#081F62,#051747);color:#FEFEFE;}
+button:hover{transform:scale(1.02);}
+
+/* horizontal dashboard buttons (small) */
+.dashboard-top{display:flex;gap:10px;justify-content:center;margin-bottom:1.2rem;flex-wrap:wrap;}
+.dashboard-top button{min-width:120px;padding:8px 12px;font-size:0.92rem;border-radius:6px;}
+
+/* cards grid for company previous postings */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%;}
+.cards-grid .card{min-height:160px;padding:1rem;}
+
+/* placement card appearance */
+.placement-card{border:1px solid #ccc;padding:12px;border-radius:10px;margin-bottom:1rem;background:#F7F8FB;}
+.placement-card h3{color:#081F62;margin-bottom:0.4rem;}
+.placement-card p{font-size:0.95rem;margin:3px 0;color:#333;}
+.placement-card .post-actions{margin-top:8px;display:flex;gap:8px;}
+.small-btn{padding:6px 10px;font-size:0.85rem;border-radius:6px;border:none;cursor:pointer;}
+.approve-btn{background:#21e6c1;color:#051747;}
+.reject-btn{background:#e74c3c;color:#fff;}
+
+/* placement CIN area */
+.cin-checker{padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.cin-checker input{width:320px;max-width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;}
+.cin-checker button{padding:8px 12px;border-radius:6px;border:none;background:#21e6c1;color:#051747;font-weight:700;cursor:pointer;}
+.cin-result{margin-top:8px;font-weight:700;font-size:0.95rem;}
+
+/* tables */
+table{width:100%;margin:12px 0;border-collapse:collapse;background-color:white;border-radius:6px;overflow:hidden;}
+th,td{border:1px solid #ddd;padding:8px 10px;text-align:left;}
+th{background:#081F62;color:#fff;}
+
+/* small utilities */
+.success-msg{background:#21e6c1;color:#051747;padding:0.5rem 1rem;border-radius:8px;margin-top:1rem;text-align:center;position:absolute;bottom:-50px;opacity:0;transition:all 0.45s ease;}
+.success-msg.show{opacity:1;bottom:0;}
+
+/* footer */
+footer{background:#051747;color:#FEFEFE;text-align:center;padding:1.2rem;margin-top:1.2rem;font-size:0.95rem;}
+footer a{color:#21e6c1;text-decoration:none;margin:0 10px;font-weight:500;}
+footer a:hover{text-decoration:underline;}
+
+/* responsive */
+@media(max-width:900px){
+  .cards-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:600px){
+  .categories{grid-template-columns:1fr 1fr;}
+  .cards-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌐 Internship & Industrial Training Portal</h1>
+  <p>Empowering Students, Companies, and Institutions Together</p>
+</header>
+
+<!-- MAIN PAGE -->
+<div class="container" id="mainPage">
+  <div class="categories">
+    <div class="card" id="cardCompany" onclick="openCompanyRegistration()">
+      <span class="symbol">🏢</span>
+      <h2>Company</h2>
+      <p>Post internships, industrial training & connect with placement cells.</p>
+    </div>
+
+    <div class="card" onclick="goToPage('Passion.html')">
+      <span class="symbol">🎭</span>
+      <h2>Passion Paths</h2>
+      <p>Explore non-technical internships and creative opportunities.</p>
+    </div>
+
+    <div class="card" id="cardPlacement" onclick="openPlacementRegistration()">
+      <span class="symbol">🎓</span>
+      <h2>Placement Cell</h2>
+      <p>Verify company posts and manage opportunities for your college.</p>
+    </div>
+
+    <div class="card" onclick="goToPage('student.html')">
+      <span class="symbol">👩‍🎓</span>
+      <h2>Student</h2>
+      <p>Apply for internships, track applications, contests & certificates.</p>
+    </div>
+
+    <div class="card" onclick="goToPage('mentor.html')">
+      <span class="symbol">🧑‍🏫</span>
+      <h2>Mentor</h2>
+      <p>Review applications, guide students, and provide academic feedback.</p>
+    </div>
+
+    <div class="card" onclick="goToPage('supervisor.html')">
+      <span class="symbol">🕵️</span>
+      <h2>Supervisor</h2>
+      <p>Conduct interviews, give feedback & track student performance.</p>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- COMPANY REGISTRATION -->
+<div class="form-container" id="companyRegistration" style="display:none;">
+  <div class="form-card">
+    <h2>Company Registration</h2>
+    <form id="companyRegForm">
+      <label>Company Name</label><input type="text" id="comp_name" required>
+      <label>Industry</label><input type="text" id="comp_industry" required>
+      <label>Email</label><input type="email" id="comp_email" required>
+      <label>Website</label><input type="text" id="comp_website">
+      <label>Location</label><input type="text" id="comp_location" required>
+      <label>Contact Number</label><input type="text" id="comp_contact" required>
+      <label>Number of Employees</label><input type="number" id="comp_employees" required>
+      <button type="submit">Register & Continue</button>
+    </form>
+  </div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- COMPANY DASHBOARD -->
+<div class="dashboard-container" id="companyDashboard" style="display:none;">
+  <h1>Company Dashboard</h1>
+
+  <div class="dashboard-top">
+    <button onclick="showPostForm()">Post Internship</button>
+    <button onclick="showCompanyPostings()">Previous Postings</button>
+    <button onclick="showCompanyProfile()">Profile</button>
+    <button onclick="logoutToMain()">Logout</button>
+  </div>
+
+  <div class="dashboard-content" id="dashboardContent"></div>
+  <div class="success-msg" id="companySuccess">Internship successfully posted</div>
+
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- PLACEMENT REGISTRATION (shown before placement dashboard) -->
+<div class="form-container" id="placementRegistration" style="display:none;">
+  <div class="form-card">
+    <h2>Placement Cell Registration</h2>
+    <form id="placementRegForm">
+      <label>Placement Cell Name / College</label><input type="text" id="pc_name" required>
+      <label>Coordinator Name</label><input type="text" id="pc_coord" required>
+      <label>Email</label><input type="email" id="pc_email" required>
+      <label>Contact</label><input type="text" id="pc_contact" required>
+      <label>Location / Campus</label><input type="text" id="pc_location">
+      <button type="submit">Register & Continue</button>
+    </form>
+  </div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- PLACEMENT DASHBOARD -->
+<div class="dashboard-container" id="placementDashboard" style="display:none;">
+  <h1>Placement Cell Dashboard</h1>
+
+  <div class="dashboard-top">
+    <button onclick="scrollToPlacementSection('placementPosts')">Company Posts</button>
+    <button onclick="scrollToPlacementSection('cinChecker')">CIN Verification</button>
+    <button onclick="scrollToPlacementSection('placedStudents')">Placed Students</button>
+    <button onclick="scrollToPlacementSection('unplacedStudents')">Unplaced Students</button>
+    <button onclick="showPlacementProfile()">Profile</button>
+    <button onclick="logoutToMain()">Logout</button>
+  </div>
+
+  <!-- CIN verification area -->
+  <div id="cinChecker" style="width:100%;max-width:920px;margin-bottom:12px;">
+    <h2 style="text-align:left;color:#081F62;margin-bottom:8px;">🔍 CIN Verification</h2>
+    <div class="cin-checker">
+      <input type="text" id="cinSearchInput" placeholder="Enter CIN to verify (e.g. U12345MH2020PTC123456)">
+      <button onclick="placementCheckCIN()">Check CIN</button>
+      <div id="cinResult" class="cin-result"></div>
+    </div>
+  </div>
+
+  <h2 id="placementPosts" style="text-align:left;color:#081F62;margin-top:6px;">📝 Internship Posts</h2>
+  <div id="placementPostsContainer" style="width:100%;max-width:920px;margin-bottom:14px;"></div>
+
+  <h2 id="placedStudents" style="text-align:left;color:#081F62;margin-top:6px;">🎓 Placed Students</h2>
+  <div style="width:100%;max-width:920px;">
+    <table id="placedStudentsTable">
+      <thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>John Doe</td><td>ABC Tech</td><td>Frontend Developer</td><td>✔ Placed</td></tr>
+        <tr><td>Jane Smith</td><td>StartupX</td><td>Web Designer</td><td>✔ Placed</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="unplacedStudents" style="text-align:left;color:#081F62;margin-top:6px;">📉 Unplaced Students</h2>
+  <div style="width:100%;max-width:920px;margin-bottom:12px;">
+    <table id="unplacedStudentsTable">
+      <thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Emma Wilson</td><td>Unemployed</td><td>Unassigned</td><td>❌ Unplaced</td></tr>
+        <tr><td>Olivia Brown</td><td>Unemployed</td><td>Unassigned</td><td>❌ Unplaced</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- Small profile modals can be implemented if you want; currently we show alerts for profile per earlier behavior -->
+
+<script>
+/* Data stores */
+let allPosts = [];         // objects created by company posts
+let placementPosts = [];   // references to posts (for placement dashboard)
+
+/* Utility to show/hide sections cleanly */
+function hideAllScreens(){
+  document.getElementById('mainPage').style.display = 'none';
+  document.getElementById('companyRegistration').style.display = 'none';
+  document.getElementById('companyDashboard').style.display = 'none';
+  document.getElementById('placementRegistration').style.display = 'none';
+  document.getElementById('placementDashboard').style.display = 'none';
+}
+
+/* MAIN -> Company registration */
+function openCompanyRegistration(){
+  hideAllScreens();
+  document.getElementById('companyRegistration').style.display = 'flex';
+  // reset form
+  document.getElementById('companyRegForm').reset();
+}
+
+/* MAIN -> Placement registration */
+function openPlacementRegistration(){
+  hideAllScreens();
+  document.getElementById('placementRegistration').style.display = 'flex';
+  document.getElementById('placementRegForm').reset();
+}
+
+/* Company registration submit -> Company Dashboard */
+document.getElementById('companyRegForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  hideAllScreens();
+  // show company dashboard after registration
+  document.getElementById('companyDashboard').style.display = 'flex';
+  showPostForm(); // open the Post form by default
+});
+
+/* Placement registration submit -> Placement Dashboard */
+document.getElementById('placementRegForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  hideAllScreens();
+  document.getElementById('placementDashboard').style.display = 'flex';
+  // ensure placement posts render (they auto-synchronize)
+  renderPlacementPosts();
+});
+
+/* COMPANY DASHBOARD FUNCTIONS */
+
+/* Show Post Form (company) */
+function showPostForm(){
+  const content = document.createElement('div');
+  content.className = 'dashboard-card';
+  content.innerHTML = `
+    <h2>Post a New Internship / Training</h2>
+    <form id="postForm">
+      <label>Title</label><input type="text" id="title" required>
+      <label>Skills</label><input type="text" id="skills">
+      <label>Duration</label><input type="text" id="duration">
+      <label>Stipend</label><input type="text" id="stipend">
+      <label>Mode</label>
+      <select id="mode"><option>Remote</option><option>On-site</option><option>Hybrid</option></select>
+      <label>Company-provided CIN (optional)</label><input type="text" id="cin">
+      <label>Description</label><textarea id="desc" rows="3"></textarea>
+      <label>Eligibility</label><input type="text" id="eligibility">
+      <label>Positions</label><input type="number" id="positions">
+      <button type="submit">Post Internship</button>
+    </form>
+  `;
+  const container = document.getElementById('dashboardContent');
+  container.innerHTML = '';
+  container.appendChild(content);
+
+  // handle submit
+  document.getElementById('postForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const postObj = {
+      id: Date.now().toString(36),
+      title: document.getElementById('title').value.trim(),
+      skills: document.getElementById('skills').value.trim(),
+      duration: document.getElementById('duration').value.trim(),
+      stipend: document.getElementById('stipend').value.trim(),
+      mode: document.getElementById('mode').value,
+      cin: document.getElementById('cin').value.trim(),
+      desc: document.getElementById('desc').value.trim(),
+      eligibility: document.getElementById('eligibility').value.trim(),
+      positions: document.getElementById('positions').value
+    };
+
+    // store post (company store)
+    allPosts.push(postObj);
+
+    // ALSO add reference to placementPosts so placement shows it automatically
+    placementPosts.push(postObj);
+
+    // Per requirement: company "Previous Postings" view contains posted internships — but do NOT show automatically after submit.
+    // Show success
+    const msg = document.getElementById('companySuccess');
+    msg.classList.add('show');
+    setTimeout(()=> msg.classList.remove('show'), 2600);
+
+    // Make sure placement dashboard (if open) updates immediately
+    renderPlacementPosts();
+
+    // Reset form but stay on Post form (company)
+    this.reset();
+  });
+}
+
+/* Company: Previous Postings */
+function showCompanyPostings(){
+  const container = document.getElementById('dashboardContent');
+  container.innerHTML = '<h2>Previous Postings</h2>';
+  const grid = document.createElement('div');
+  grid.className = 'cards-grid';
+
+  if(allPosts.length === 0){
+    grid.innerHTML = '<p style="padding:1rem;color:#081F62">No posts yet.</p>';
+  } else {
+    allPosts.forEach(p=>{
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <h3 style="color:#081F62">${escapeHtml(p.title)}</h3>
+        <p><b>Skills:</b> ${escapeHtml(p.skills)}</p>
+        <p><b>Duration:</b> ${escapeHtml(p.duration)}</p>
+        <p><b>Stipend:</b> ${escapeHtml(p.stipend)}</p>
+        <p><b>Mode:</b> ${escapeHtml(p.mode)}</p>
+        <p style="font-size:0.9rem;color:#666;"><b>CIN:</b> ${escapeHtml(p.cin || 'Not provided')}</p>
+      `;
+      grid.appendChild(card);
+    });
+  }
+  container.appendChild(grid);
+}
+
+/* Company profile (simple) */
+function showCompanyProfile(){
+  const container = document.getElementById('dashboardContent');
+  container.innerHTML = `
+    <div class="dashboard-card">
+      <h2>Company Profile</h2>
+      <p><b>Company Name:</b> (from registration)</p>
+      <p><b>Industry:</b> (from registration)</p>
+      <p><b>Email:</b> (from registration)</p>
+      <p><b>Location:</b> (from registration)</p>
+      <p><b>Contact:</b> (from registration)</p>
+    </div>
+  `;
+}
+
+/* Logout to main page */
+function logoutToMain(){
+  // hide dashboards and show main
+  hideAllScreens();
+  document.getElementById('mainPage').style.display = 'flex';
+}
+
+/* PLACEMENT DASHBOARD FUNCTIONS */
+
+/* render placement posts area (automatically shows posts added by companies) */
+function renderPlacementPosts(){
+  const container = document.getElementById('placementPostsContainer');
+  container.innerHTML = '';
+  if(placementPosts.length === 0){
+    container.innerHTML = '<p style="color:#081F62;padding:6px 0;">No company posts available.</p>';
+    return;
+  }
+  // For each placement post, show a placement-card with approve and delete
+  placementPosts.forEach(post=>{
+    const el = document.createElement('div');
+    el.className = 'placement-card';
+    el.dataset.postId = post.id;
+    el.innerHTML = `
+      <h3>${escapeHtml(post.title)}</h3>
+      <p><b>Company CIN:</b> ${escapeHtml(post.cin || 'Not provided')}</p>
+      <p><b>Company Mode:</b> ${escapeHtml(post.mode)}</p>
+      <p><b>Skills:</b> ${escapeHtml(post.skills)}</p>
+      <p><b>Duration:</b> ${escapeHtml(post.duration)}</p>
+      <p><b>Stipend:</b> ${escapeHtml(post.stipend)}</p>
+      <p style="margin-top:6px;"><b>Description:</b> ${escapeHtml(post.desc)}</p>
+      <div class="post-actions" style="margin-top:8px;">
+        <button class="small-btn approve-btn" onclick="placementApprove(this)">Approve</button>
+        <button class="small-btn reject-btn" onclick="placementReject(this)">Reject</button>
+      </div>
+    `;
+    container.appendChild(el);
+  });
+}
+
+/* placement approve */
+function placementApprove(btn){
+  btn.textContent = 'Approved';
+  btn.disabled = true;
+  btn.style.opacity = '0.9';
+  // visual mark: set border color
+  const card = btn.closest('.placement-card');
+  card.style.borderColor = '#27ae60';
+}
+
+/* placement reject (remove card from placement list only) */
+function placementReject(btn){
+  const card = btn.closest('.placement-card');
+  const pid = card.dataset.postId;
+  // remove from placementPosts array (keeps company allPosts intact)
+  placementPosts = placementPosts.filter(p => p.id !== pid);
+  // remove element
+  card.remove();
+}
+
+/* Placement CIN verification: check against placementPosts (and show badge in placement list) */
+function placementCheckCIN(){
+  const cin = document.getElementById('cinSearchInput').value.trim();
+  const resultDiv = document.getElementById('cinResult');
+  resultDiv.textContent = '';
+  // remove any existing verified badges first
+  document.querySelectorAll('#placementPostsContainer .placement-card .verified-badge').forEach(x=>x.remove());
+
+  if(cin === ''){
+    resultDiv.textContent = '❌ Please enter a CIN number.';
+    resultDiv.style.color = '#e74c3c';
+    return;
+  }
+  let found = false;
+  // search through placementPosts for matching cin
+  placementPosts.forEach(post=>{
+    if(post.cin && post.cin === cin){
+      found = true;
+      // find card element and append Verified badge if not present
+      const card = document.querySelector(`#placementPostsContainer .placement-card[data-post-id="${post.id}"]`);
+      if(card && !card.querySelector('.verified-badge')){
+        const badge = document.createElement('div');
+        badge.className = 'verified-badge';
+        badge.style.cssText = 'display:inline-block;background:#27ae60;color:#fff;padding:4px 8px;border-radius:6px;margin-left:8px;font-weight:700;font-size:0.85rem;';
+        badge.textContent = 'Verified';
+        // attach to h3 (title)
+        card.querySelector('h3').appendChild(badge);
+      }
+    }
+  });
+
+  if(found){
+    resultDiv.textContent = '✔ CIN Verified!';
+    resultDiv.style.color = '#27ae60';
+  } else {
+    resultDiv.textContent = '❌ CIN not found.';
+    resultDiv.style.color = '#e74c3c';
+  }
+}
+
+/* scroll-to helpers for placement dashboard */
+function scrollToPlacementSection(id){
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+
+/* simple placement profile */
+function showPlacementProfile(){
+  alert('Placement Cell Profile: (example) \nName: Dr. Ramesh Kumar\nEmail: ramesh.kumar@college.edu\nRole: Placement Coordinator');
+}
+
+/* Company delete on placement (if company wants to remove from company posting view, not necessary) */
+function deletePostFromCompany(index){
+  // remove by index
+  allPosts.splice(index,1);
+  // re-render previous postings if visible
+  showCompanyPostings();
+}
+
+/* Helper: open company OR placement dashboards from main (if user clicks cards) */
+function showCompanyDashboardFromMain(){
+  hideAllScreens();
+  document.getElementById('companyDashboard').style.display = 'flex';
+  showPostForm();
+}
+
+/* Called by main's Company card originally we used openCompanyRegistration; keep both available */
+function goToPage(page){
+  // keep behavior for external pages
+  window.location.href = page;
+}
+
+/* open placement dashboard from main (if already registered) - but spec requires registration first. We'll call registration flow */
+function showPlacementDashboardFromMain(){
+  hideAllScreens();
+  document.getElementById('placementRegistration').style.display = 'flex';
+}
+
+/* small safe HTML escape utility to avoid accidental layout injection */
+function escapeHtml(unsafe){
+  if(!unsafe && unsafe !== 0) return '';
+  return String(unsafe)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+/* Show/hide initial screens: show main at load */
+hideAllScreens();
+document.getElementById('mainPage').style.display = 'flex';
+
+</script>
+</body>
+</html>

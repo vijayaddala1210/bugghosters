@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship & Placement Portal</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
+body{background:#FEFEFE;color:#535F80;display:flex;flex-direction:column;min-height:100vh;}
+header{background:#051747;padding:1.5rem 2rem;text-align:center;color:#FEFEFE;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+header h1{font-size:2rem;font-weight:bold;margin-bottom:0.5rem;color:#E7E9F0;}
+header p{font-size:1rem;color:#21e6c1;letter-spacing:1px;}
+.container{flex:1;display:flex;flex-direction:column;align-items:center;padding:3rem 2rem;text-align:center;}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;width:100%;max-width:1000px;margin-top:2rem;}
+.card{background:#E7E9F0;padding:2rem 1.5rem;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,0.12);transition:all 0.3s ease;cursor:pointer;text-align:center;min-height:200px;}
+.card span.symbol{font-size:2.5rem;display:block;margin-bottom:0.8rem;color:#081F62;}
+.card h2{font-size:1.6rem;color:#081F62;margin-bottom:1rem;}
+.card p{font-size:1rem;color:#535F80;line-height:1.4;}
+.card:hover{background:linear-gradient(145deg,#081F62,#051747);transform:translateY(-8px) scale(1.02);box-shadow:0 12px 30px rgba(0,0,0,0.25);}
+.card:hover h2,.card:hover p,.card:hover span.symbol{color:#FEFEFE;}
+footer{background:#051747;color:#FEFEFE;text-align:center;padding:1.2rem;margin-top:auto;font-size:0.95rem;}
+footer a{color:#21e6c1;text-decoration:none;margin:0 10px;font-weight:500;}
+footer a:hover{text-decoration:underline;}
+@media(max-width:768px){.categories{grid-template-columns:1fr;}header h1{font-size:1.6rem;}.card h2{font-size:1.3rem;}}
+
+/* Registration & Company Styles */
+.form-container,.dashboard-container,.logout-container{display:flex;flex-direction:column;align-items:center;padding:2rem;max-width:800px;margin:2rem auto;width:90%;flex:1;position:relative;}
+.form-card,.dashboard-card{background:#E7E9F0;padding:2rem;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.15);width:100%;margin-bottom:2rem;}
+.form-card h2,.dashboard-card h2{text-align:center;margin-bottom:1rem;color:#081F62;}
+label{display:block;margin-bottom:0.3rem;font-weight:600;color:#333;}
+input,textarea,select,button{width:100%;padding:0.8rem;margin-bottom:1rem;border-radius:8px;font-size:1rem;outline:none;border:1px solid #ccc;transition:all 0.3s ease;}
+input:focus,textarea:focus,select:focus{border-color:#21e6c1;}
+button{border:none;cursor:pointer;font-weight:600;transition:0.3s;background:linear-gradient(145deg,#081F62,#051747);color:#FEFEFE;}
+button:hover{transform:scale(1.03);}
+
+/* Horizontal buttons for dashboards */
+.dashboard-top{display:flex;gap:10px;justify-content:center;margin-bottom:2rem;flex-wrap:wrap;}
+.dashboard-top button{min-width:130px;padding:8px 12px;font-size:0.9rem;border-radius:6px;}
+
+/* Cards grid */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%;}
+.cards-grid .card{min-height:180px;}
+
+.logout-container h1,.logout-container p{text-align:center;color:#081F62;}
+.logout-container button{width:200px;margin:1rem;}
+
+.modal-bg{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);justify-content:center;align-items:center;z-index:3000;}
+.modal-content{background:#E7E9F0;padding:2rem;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.3);width:90%;max-width:400px;text-align:center;}
+.modal-content h2{margin-bottom:1rem;color:#081F62;}
+.modal-content input{margin-bottom:0.8rem;}
+.modal-content button{width:100%;margin-top:0.5rem;}
+.success-msg{background:#21e6c1;color:#051747;padding:0.5rem 1rem;border-radius:8px;margin-top:1rem;text-align:center;position:absolute;bottom:-50px;opacity:0;transition:all 0.6s ease;}
+.success-msg.show{opacity:1;bottom:0;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌐 Internship & Industrial Training Portal</h1>
+<p>Empowering Students, Companies, and Institutions Together</p>
+</header>
+
+<div class="container" id="mainPage">
+<div class="categories">
+<div class="card" onclick="showRegistration()"><span class="symbol">🏢</span><h2>Company</h2><p>Post internships, industrial training & connect with placement cells.</p></div>
+<div class="card" onclick="goToPage('Passion.html')"><span class="symbol">🎭</span><h2>Passion Paths</h2><p>Explore non-technical internships and creative opportunities.</p></div>
+<div class="card" onclick="goToPage('placement.html')"><span class="symbol">🎓</span><h2>Placement Cell</h2><p>Verify company posts and manage opportunities for your college.</p></div>
+<div class="card" onclick="goToPage('student.html')"><span class="symbol">👩‍🎓</span><h2>Student</h2><p>Apply for internships, track applications, contests & certificates.</p></div>
+<div class="card" onclick="goToPage('mentor.html')"><span class="symbol">🧑‍🏫</span><h2>Mentor</h2><p>Review applications, guide students, and provide academic feedback.</p></div>
+<div class="card" onclick="goToPage('supervisor.html')"><span class="symbol">🕵️</span><h2>Supervisor</h2><p>Conduct interviews, give feedback & track student performance.</p></div>
+</div>
+<footer>
+© 2025 Internship & Training Portal | All Rights Reserved  
+<br>
+<a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+</footer>
+</div>
+
+<div class="form-container" id="registrationPage" style="display:none;">
+<div class="form-card">
+<h2>Company Registration</h2>
+<form id="companyRegForm">
+<label>Company Name</label><input type="text" required>
+<label>Industry</label><input type="text" required>
+<label>Email</label><input type="email" required>
+<label>Website</label><input type="text">
+<label>Location</label><input type="text" required>
+<label>Contact Number</label><input type="text" required>
+<label>Number of Employees</label><input type="number" required>
+<button type="submit">Register</button>
+</form>
+</div>
+<footer>
+© 2025 Internship & Training Portal | All Rights Reserved  
+<br>
+<a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+</footer>
+</div>
+
+<div class="dashboard-container" id="companyDashboard" style="display:none;">
+<h1>Company Dashboard</h1>
+<div class="dashboard-top">
+<button onclick="showPostForm()">Post Internship</button>
+<button onclick="showPostings()">Previous Postings</button>
+<button onclick="showProfile()">Profile</button>
+<button onclick="logoutToMain()">Logout</button>
+</div>
+<div class="dashboard-content" id="dashboardContent"></div>
+<div class="success-msg" id="successMsg">Internship successfully posted</div>
+<footer>
+© 2025 Internship & Training Portal | All Rights Reserved  
+<br>
+<a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+</footer>
+</div>
+
+<div class="dashboard-container" id="placementDashboard" style="display:none;">
+<h1>Placement Cell Dashboard</h1>
+<div class="dashboard-top">
+<button onclick="scrollToPosts()">Company Posts</button>
+<button onclick="scrollToCIN()">CIN Verification</button>
+<button onclick="scrollToPlaced()">Placed Students</button>
+<button onclick="scrollToUnplaced()">Unplaced Students</button>
+<button onclick="showProfilePlacement()">Profile</button>
+<button onclick="logoutToMain()">Logout</button>
+</div>
+
+<h2>📝 Internship Posts</h2>
+<div class="posts-container" id="placementPostsContainer"></div>
+
+<h2>🎓 Placed Students</h2>
+<table id="placedStudentsTable">
+<thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>John Doe</td><td>ABC Tech</td><td>Frontend Developer</td><td>✔ Placed</td></tr>
+<tr><td>Jane Smith</td><td>StartupX</td><td>Web Designer</td><td>✔ Placed</td></tr>
+</tbody>
+</table>
+
+<h2>📉 Unplaced Students</h2>
+<table id="unplacedStudentsTable">
+<thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Emma Wilson</td><td>Unemployed</td><td>Unassigned</td><td>❌ Unplaced</td></tr>
+<tr><td>Olivia Brown</td><td>Unemployed</td><td>Unassigned</td><td>❌ Unplaced</td></tr>
+</tbody>
+</table>
+<footer>
+© 2025 Internship & Training Portal | All Rights Reserved  
+<br>
+<a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+</footer>
+</div>
+
+<script>
+let allPosts = [];
+let placementPosts = [];
+
+function goToPage(page){window.location.href=page;}
+function showRegistration(){document.getElementById("mainPage").style.display="none";document.getElementById("registrationPage").style.display="flex";}
+
+document.getElementById("companyRegForm").addEventListener("submit", function(e){
+e.preventDefault();
+document.getElementById("registrationPage").style.display="none";
+showCompanyDashboard();
+});
+
+function showCompanyDashboard(){
+document.getElementById("companyDashboard").style.display="flex";
+showPostForm();
+document.getElementById("successMsg").classList.remove('show');
+}
+
+function showPostForm(){
+let content=`<div class="dashboard-card">
+<h2>Post a New Internship / Training</h2>
+<form id="postForm">
+<label>Title</label><input type="text" id="title" required>
+<label>Skills</label><input type="text" id="skills">
+<label>Duration</label><input type="text" id="duration">
+<label>Stipend</label><input type="text" id="stipend">
+<label>Mode</label><select id="mode"><option>Remote</option><option>On-site</option><option>Hybrid</option></select>
+<label>Description</label><textarea id="desc" rows="3"></textarea>
+<label>Eligibility</label><input type="text" id="eligibility">
+<label>Positions</label><input type="number" id="positions">
+<button type="submit">Post Internship</button>
+</form>
+</div>`;
+document.getElementById("dashboardContent").innerHTML=content;
+
+document.getElementById("postForm").addEventListener("submit", function(e){
+e.preventDefault();
+let title=document.getElementById("title").value;
+let skills=document.getElementById("skills").value;
+let duration=document.getElementById("duration").value;
+let stipend=document.getElementById("stipend").value;
+let mode=document.getElementById("mode").value;
+let desc=document.getElementById("desc").value;
+let eligibility=document.getElementById("eligibility").value;
+let positions=document.getElementById("positions").value;
+
+let postHTML=`<div class="card"><h3>${title}</h3>
+<p><b>Skills:</b> ${skills}</p>
+<p><b>Duration:</b> ${duration}</p>
+<p><b>Stipend:</b> ${stipend}</p>
+<p><b>Mode:</b> ${mode}</p>
+<p><b>Description:</b> ${desc}</p>
+<p><b>Eligibility:</b> ${eligibility}</p>
+<p><b>Positions:</b> ${positions}</p></div>`;
+
+allPosts.push(postHTML);
+placementPosts.push(postHTML); // Automatically add to Placement Cell
+
+document.getElementById("dashboardContent").innerHTML += `<h2>Previous Postings</h2><div class="cards-grid">${allPosts.join('')}</div>`;
+
+// Show in Placement Cell automatically
+document.getElementById("placementPostsContainer").innerHTML = placementPosts.join('');
+
+let msg=document.getElementById("successMsg");
+msg.classList.add('show');
+setTimeout(()=>{msg.classList.remove('show');},3000);
+
+this.reset();
+});
+}
+
+function showPostings(){
+document.getElementById("dashboardContent").innerHTML=`<h2>Previous Postings</h2><div class="cards-grid">${allPosts.join('')}</div>`;
+}
+
+// Placement Cell Functions
+function scrollToPosts(){
+document.getElementById("placementPostsContainer").scrollIntoView({behavior:'smooth'});
+}
+function scrollToCIN(){alert("CIN Verification Section");}
+function scrollToPlaced(){document.getElementById("placedStudentsTable").scrollIntoView({behavior:'smooth'});}
+function scrollToUnplaced(){document.getElementById("unplacedStudentsTable").scrollIntoView({behavior:'smooth'});}
+function showProfilePlacement(){alert("Placement Cell Profile Modal");}
+
+// Logout to main page
+function logoutToMain(){
+document.getElementById("companyDashboard").style.display="none";
+document.getElementById("placementDashboard").style.display="none";
+document.getElementById("mainPage").style.display="flex";
+}
+
+// Company Profile
+function showProfile(){alert("Company Profile Modal");}
+</script>
+</body>
+</html>
+
+
+

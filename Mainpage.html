@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Portal - Internship & Training Platform</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #FEFEFE;
+      color: #535F80;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      background: #051747;
+      padding: 1.5rem 2rem;
+      text-align: center;
+      color: #FEFEFE;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: #E7E9F0;
+    }
+
+    header p {
+      font-size: 1rem;
+      color: #21e6c1;
+      letter-spacing: 1px;
+    }
+
+    /* Main Section */
+    .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 2rem;
+    }
+
+    /* Card Styling */
+    .card {
+      background: #E7E9F0;
+      padding: 2rem 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-align: center;
+      min-height: 200px;
+    }
+
+    .card span.symbol {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 0.8rem;
+      color: #081F62;
+    }
+
+    .card h2 {
+      font-size: 1.6rem;
+      color: #081F62;
+      margin-bottom: 1rem;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: #535F80;
+      line-height: 1.4;
+    }
+
+    /* Smooth Hover */
+    .card:hover {
+      background: linear-gradient(145deg, #081F62, #051747);
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card:hover h2,
+    .card:hover p,
+    .card:hover span.symbol {
+      color: #FEFEFE;
+    }
+
+    /* Footer */
+    footer {
+      background: #051747;
+      color: #FEFEFE;
+      text-align: center;
+      padding: 1.2rem;
+      margin-top: auto;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: #21e6c1;
+      text-decoration: none;
+      margin: 0 10px;
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .categories {
+        grid-template-columns: 1fr;
+      }
+      header h1 {
+        font-size: 1.6rem;
+      }
+      .card h2 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1>🌐 Internship & Industrial Training Portal</h1>
+    <p>Empowering Students, Companies, and Institutions Together</p>
+  </header>
+
+  <!-- Main Content -->
+  <div class="container">
+    <div class="categories">
+      <div class="card" onclick="goToPage('company.html')">
+        <span class="symbol">🏢</span>
+        <h2>Company</h2>
+        <p>Post internships, industrial training & connect with placement cells.</p>
+      </div>
+      <div class="card" onclick="goToPage('Passion.html')">
+        <span class="symbol">🎭</span>
+        <h2>Passion Paths</h2>
+        <p>Explore non-technical internships and creative opportunities.</p>
+      </div>
+
+      <div class="card" onclick="goToPage('placement.html')">
+        <span class="symbol">🎓</span>
+        <h2>Placement Cell</h2>
+        <p>Verify company posts and manage opportunities for your college.</p>
+      </div>
+
+      <div class="card" onclick="goToPage('student.html')">
+        <span class="symbol">👩‍🎓</span>
+        <h2>Student</h2>
+        <p>Apply for internships, track applications, contests & certificates.</p>
+      </div>
+
+      <div class="card" onclick="goToPage('mentor.html')">
+        <span class="symbol">🧑‍🏫</span>
+        <h2>Mentor</h2>
+        <p>Review applications, guide students, and provide academic feedback.</p>
+      </div>
+
+      <div class="card" onclick="goToPage('supervisor.html')">
+        <span class="symbol">🕵️</span>
+        <h2>Supervisor</h2>
+        <p>Conduct interviews, give feedback & track student performance.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br>
+    <a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+
+  <script>
+    function goToPage(page) {
+      window.location.href = page; // Redirect to role-specific page
+    }
+  </script>
+</body>
+</html>

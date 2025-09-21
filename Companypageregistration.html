@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company Registration - Internship Portal</title>
+<style>
+/* Use same colors and fonts as main portal */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body{background:#FEFEFE;color:#535F80;display:flex;flex-direction:column;min-height:100vh;}
+header{background:#051747;padding:1.5rem 2rem;text-align:center;color:#FEFEFE;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+header h1{font-size:2rem;color:#E7E9F0;}
+header p{font-size:1rem;color:#21e6c1;letter-spacing:1px;}
+.form-container{display:flex;flex-direction:column;align-items:center;padding:3rem 2rem;flex:1;}
+.form-card{background:#E7E9F0;padding:2rem;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.15);width:100%;max-width:500px;}
+.form-card h2{text-align:center;margin-bottom:1rem;color:#081F62;}
+label{display:block;margin-bottom:0.3rem;font-weight:600;color:#333;}
+input,button{width:100%;padding:0.8rem;margin-bottom:1rem;border-radius:8px;font-size:1rem;border:1px solid #ccc;outline:none;transition:all 0.25s ease;}
+input:focus{border-color:#21e6c1;}
+button{border:none;cursor:pointer;font-weight:600;background:linear-gradient(145deg,#081F62,#051747);color:#FEFEFE;}
+button:hover{transform:scale(1.02);}
+.success-msg{background:#21e6c1;color:#051747;padding:0.5rem 1rem;border-radius:8px;margin-top:1rem;text-align:center;opacity:0;transition:all 0.45s ease;}
+.success-msg.show{opacity:1;}
+footer{background:#051747;color:#FEFEFE;text-align:center;padding:1.2rem;margin-top:1.2rem;font-size:0.95rem;}
+footer a{color:#21e6c1;text-decoration:none;margin:0 10px;font-weight:500;}
+footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🏢 Company Registration</h1>
+  <p>Register your company to post internships & trainings</p>
+</header>
+
+<div class="form-container">
+  <div class="form-card">
+    <h2>Register Your Company</h2>
+    <form id="companyRegForm">
+      <label>Company Name</label><input type="text" id="comp_name" required>
+      <label>Industry</label><input type="text" id="comp_industry" required>
+      <label>Email</label><input type="email" id="comp_email" required>
+      <label>Website</label><input type="text" id="comp_website">
+      <label>Location</label><input type="text" id="comp_location" required>
+      <label>Contact Number</label><input type="text" id="comp_contact" required>
+      <label>Number of Employees</label><input type="number" id="comp_employees" required>
+      <button type="submit">Register & Continue</button>
+    </form>
+    <div class="success-msg" id="companySuccess">✅ Registration successful!</div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Internship & Training Portal | All Rights Reserved  
+  <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+</footer>
+
+<script>
+document.getElementById('companyRegForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const msg = document.getElementById('companySuccess');
+  msg.classList.add('show');
+  setTimeout(()=> msg.classList.remove('show'), 2600);
+  this.reset();
+  // redirect to dashboard if needed
+  // window.location.href = 'companyDashboard.html';
+});
+</script>
+
+</body>
+</html>

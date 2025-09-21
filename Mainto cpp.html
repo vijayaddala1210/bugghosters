@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internship & Training Portal</title>
+<style>
+/* Base styling same as main page */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body{background:#FEFEFE;color:#535F80;display:flex;flex-direction:column;min-height:100vh;}
+header{background:#051747;padding:1.5rem 2rem;text-align:center;color:#FEFEFE;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+header h1{font-size:2rem;font-weight:bold;margin-bottom:0.5rem;color:#E7E9F0;}
+header p{font-size:1rem;color:#21e6c1;letter-spacing:1px;}
+.container{flex:1;display:flex;flex-direction:column;align-items:center;padding:3rem 2rem;text-align:center;}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;width:100%;max-width:1000px;margin-top:2rem;}
+.card{background:#E7E9F0;padding:2rem 1.5rem;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,0.12);transition:all 0.3s ease;cursor:pointer;text-align:center;min-height:200px;}
+.card span.symbol{font-size:2.5rem;display:block;margin-bottom:0.8rem;color:#081F62;}
+.card h2{font-size:1.6rem;color:#081F62;margin-bottom:1rem;}
+.card p{font-size:1rem;color:#535F80;line-height:1.4;}
+.card:hover{background:linear-gradient(145deg,#081F62,#051747);transform:translateY(-8px) scale(1.02);box-shadow:0 12px 30px rgba(0,0,0,0.25);}
+.card:hover h2,.card:hover p,.card:hover span.symbol{color:#FEFEFE;}
+
+/* shared containers */
+.form-container,.dashboard-container,.logout-container{display:flex;flex-direction:column;align-items:center;padding:2rem;max-width:900px;margin:2rem auto;width:92%;flex:1;position:relative;}
+.form-card,.dashboard-card{background:#E7E9F0;padding:2rem;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.15);width:100%;margin-bottom:1.4rem;}
+.form-card h2,.dashboard-card h2{text-align:center;margin-bottom:1rem;color:#081F62;}
+label{display:block;margin-bottom:0.3rem;font-weight:600;color:#333;}
+input,textarea,select,button{width:100%;padding:0.8rem;margin-bottom:1rem;border-radius:8px;font-size:1rem;outline:none;border:1px solid #ccc;transition:all 0.25s ease;}
+input:focus,textarea:focus,select:focus{border-color:#21e6c1;}
+button{border:none;cursor:pointer;font-weight:600;transition:0.2s;background:linear-gradient(145deg,#081F62,#051747);color:#FEFEFE;}
+button:hover{transform:scale(1.02);}
+
+/* horizontal dashboard buttons */
+.dashboard-top{display:flex;gap:10px;justify-content:center;margin-bottom:1.2rem;flex-wrap:wrap;}
+.dashboard-top button{min-width:120px;padding:8px 12px;font-size:0.92rem;border-radius:6px;}
+
+/* cards grid for company previous postings */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%;}
+.cards-grid .card{min-height:160px;padding:1rem;}
+
+/* placement card appearance */
+.placement-card{border:1px solid #ccc;padding:12px;border-radius:10px;margin-bottom:1rem;background:#F7F8FB;}
+.placement-card h3{color:#081F62;margin-bottom:0.4rem;}
+.placement-card p{font-size:0.95rem;margin:3px 0;color:#333;}
+.placement-card .post-actions{margin-top:8px;display:flex;gap:8px;}
+.small-btn{padding:6px 10px;font-size:0.85rem;border-radius:6px;border:none;cursor:pointer;}
+.approve-btn{background:#21e6c1;color:#051747;}
+.reject-btn{background:#e74c3c;color:#fff;}
+
+/* success messages */
+.success-msg{background:#21e6c1;color:#051747;padding:0.5rem 1rem;border-radius:8px;margin-top:1rem;text-align:center;position:absolute;bottom:-50px;opacity:0;transition:all 0.45s ease;}
+.success-msg.show{opacity:1;bottom:0;}
+
+/* footer */
+footer{background:#051747;color:#FEFEFE;text-align:center;padding:1.2rem;margin-top:1.2rem;font-size:0.95rem;}
+footer a{color:#21e6c1;text-decoration:none;margin:0 10px;font-weight:500;}
+footer a:hover{text-decoration:underline;}
+
+/* responsive */
+@media(max-width:900px){.cards-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:600px){.categories{grid-template-columns:1fr 1fr;}.cards-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌐 Internship & Training Portal</h1>
+  <p>Empowering Students, Companies, and Institutions Together</p>
+</header>
+
+<!-- MAIN PAGE -->
+<div class="container" id="mainPage">
+  <div class="categories">
+    <div class="card" id="cardCompany" onclick="openCompanyRegistration()">
+      <span class="symbol">🏢</span>
+      <h2>Company</h2>
+      <p>Post internships, industrial training & connect with placement cells.</p>
+    </div>
+
+    <div class="card" onclick="openPassionRegistration()">
+      <span class="symbol">🎭</span>
+      <h2>Passion Paths</h2>
+      <p>Explore non-technical internships and creative opportunities.</p>
+    </div>
+
+    <div class="card" id="cardPlacement" onclick="openPlacementRegistration()">
+      <span class="symbol">🎓</span>
+      <h2>Placement Cell</h2>
+      <p>Verify company posts and manage opportunities for your college.</p>
+    </div>
+
+    <div class="card" onclick="goToPage('student.html')">
+      <span class="symbol">👩‍🎓</span>
+      <h2>Student</h2>
+      <p>Apply for internships, track applications, contests & certificates.</p>
+    </div>
+
+    <div class="card" onclick="goToPage('mentor.html')">
+      <span class="symbol">🧑‍🏫</span>
+      <h2>Mentor</h2>
+      <p>Review applications, guide students, and provide academic feedback.</p>
+    </div>
+
+    <div class="card" onclick="goToPage('supervisor.html')">
+      <span class="symbol">🕵️</span>
+      <h2>Supervisor</h2>
+      <p>Conduct interviews, give feedback & track student performance.</p>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- COMPANY REGISTRATION -->
+<div class="form-container" id="companyRegistration" style="display:none;">
+  <div class="form-card">
+    <h2>Company Registration</h2>
+    <form id="companyRegForm">
+      <label>Company Name</label><input type="text" id="comp_name" required>
+      <label>Industry</label><input type="text" id="comp_industry" required>
+      <label>Email</label><input type="email" id="comp_email" required>
+      <label>Website</label><input type="text" id="comp_website">
+      <label>Location</label><input type="text" id="comp_location" required>
+      <label>Contact Number</label><input type="text" id="comp_contact" required>
+      <label>Number of Employees</label><input type="number" id="comp_employees" required>
+      <button type="submit">Register & Continue</button>
+    </form>
+  </div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- PASSION PATHS REGISTRATION -->
+<div class="form-container" id="passionRegistration" style="display:none;">
+  <div class="form-card">
+    <h2>Passion Paths Registration</h2>
+    <form id="passionRegForm">
+      <label>Name</label><input type="text" id="pp_name" required>
+      <label>Email</label><input type="email" id="pp_email" required>
+      <label>Passion Area</label><input type="text" id="pp_area" required>
+      <label>Skills / Experience</label><input type="text" id="pp_skills" required>
+      <label>Contact Number</label><input type="text" id="pp_contact" required>
+      <button type="submit">Register & Continue</button>
+    </form>
+  </div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- PASSION PATHS DASHBOARD -->
+<div class="dashboard-container" id="passionDashboard" style="display:none;">
+  <h1>🎨 Passion Paths Dashboard</h1>
+
+  <div class="dashboard-top">
+    <button onclick="showPassionPostForm()">Post Opportunity</button>
+    <button onclick="showPassionPrevious()">Previous Opportunities</button>
+    <button onclick="showPassionProfile()">Profile</button>
+    <button onclick="logoutToMain()">Logout</button>
+  </div>
+
+  <div class="dashboard-content" id="passionContent"></div>
+  <div class="success-msg" id="passionSuccess">Opportunity successfully posted</div>
+
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- PLACEMENT REGISTRATION -->
+<div class="form-container" id="placementRegistration" style="display:none;">
+  <div class="form-card">
+    <h2>Placement Cell Registration</h2>
+    <form id="placementRegForm">
+      <label>Placement Cell Name / College</label><input type="text" id="pc_name" required>
+      <label>Coordinator Name</label><input type="text" id="pc_coord" required>
+      <label>Email</label><input type="email" id="pc_email" required>
+      <label>Contact</label><input type="text" id="pc_contact" required>
+      <label>Location / Campus</label><input type="text" id="pc_location">
+      <button type="submit">Register & Continue</button>
+    </form>
+  </div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- COMPANY DASHBOARD -->
+<div class="dashboard-container" id="companyDashboard" style="display:none;">
+  <h1>Company Dashboard</h1>
+  <div class="dashboard-top">
+    <button onclick="showPostForm()">Post Internship</button>
+    <button onclick="showCompanyPostings()">Previous Postings</button>
+    <button onclick="showCompanyProfile()">Profile</button>
+    <button onclick="logoutToMain()">Logout</button>
+  </div>
+  <div class="dashboard-content" id="dashboardContent"></div>
+  <div class="success-msg" id="companySuccess">Internship successfully posted</div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- PLACEMENT DASHBOARD -->
+<div class="dashboard-container" id="placementDashboard" style="display:none;">
+  <h1>Placement Cell Dashboard</h1>
+  <div class="dashboard-top">
+    <button onclick="scrollToPlacementSection('placementPosts')">Company Posts</button>
+    <button onclick="scrollToPlacementSection('cinChecker')">CIN Verification</button>
+    <button onclick="scrollToPlacementSection('placedStudents')">Placed Students</button>
+    <button onclick="scrollToPlacementSection('unplacedStudents')">Unplaced Students</button>
+    <button onclick="showPlacementProfile()">Profile</button>
+    <button onclick="logoutToMain()">Logout</button>
+  </div>
+
+  <!-- CIN verification area -->
+  <div id="cinChecker" style="width:100%;max-width:920px;margin-bottom:12px;">
+    <h2 style="text-align:left;color:#081F62;margin-bottom:8px;">🔍 CIN Verification</h2>
+    <div class="cin-checker">
+      <input type="text" id="cinSearchInput" placeholder="Enter CIN to verify (e.g. U12345MH2020PTC123456)">
+      <button onclick="placementCheckCIN()">Check CIN</button>
+      <div id="cinResult" class="cin-result"></div>
+    </div>
+  </div>
+
+  <h2 id="placementPosts" style="text-align:left;color:#081F62;margin-top:6px;">📝 Internship Posts</h2>
+  <div id="placementPostsContainer" style="width:100%;max-width:920px;margin-bottom:14px;"></div>
+
+  <h2 id="placedStudents" style="text-align:left;color:#081F62;margin-top:6px;">🎓 Placed Students</h2>
+  <div style="width:100%;max-width:920px;">
+    <table id="placedStudentsTable">
+      <thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>John Doe</td><td>ABC Tech</td><td>Frontend Developer</td><td>✔ Placed</td></tr>
+        <tr><td>Jane Smith</td><td>StartupX</td><td>Web Designer</td><td>✔ Placed</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="unplacedStudents" style="text-align:left;color:#081F62;margin-top:6px;">📉 Unplaced Students</h2>
+  <div style="width:100%;max-width:920px;margin-bottom:12px;">
+    <table id="unplacedStudentsTable">
+      <thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td>Emma Wilson</td><td>Unemployed</td><td>Unassigned</td><td>❌ Unplaced</td></tr>
+        <tr><td>Olivia Brown</td><td>Unemployed</td><td>Unassigned</td><td>❌ Unplaced</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<script>
+/* Data stores */
+let allPosts = [];
+let placementPosts = [];
+let passionPosts = [];
+
+/* Utilities */
+function hideAllScreens(){
+  document.getElementById('mainPage').style.display='none';
+  document.getElementById('companyRegistration').style.display='none';
+  document.getElementById('companyDashboard').style.display='none';
+  document.getElementById('placementRegistration').style.display='none';
+  document.getElementById('placementDashboard').style.display='none';
+  document.getElementById('passionRegistration').style.display='none';
+  document.getElementById('passionDashboard').style.display='none';
+}
+
+/* MAIN PAGE NAVS */
+function openCompanyRegistration(){hideAllScreens();document.getElementById('companyRegistration').style.display='flex';document.getElementById('companyRegForm').reset();}
+function openPlacementRegistration(){hideAllScreens();document.getElementById('placementRegistration').style.display='flex';document.getElementById('placementRegForm').reset();}
+function openPassionRegistration(){hideAllScreens();document.getElementById('passionRegistration').style.display='flex';document.getElementById('passionRegForm').reset();}
+function goToPage(page){window.location.href=page;}
+function logoutToMain(){hideAllScreens();document.getElementById('mainPage').style.display='flex';}
+
+/* COMPANY REGISTRATION */
+document.getElementById('companyRegForm').addEventListener('submit', function(e){
+  e.preventDefault();hideAllScreens();document.getElementById('companyDashboard').style.display='flex';showPostForm();
+});
+
+/* PLACEMENT REGISTRATION */
+document.getElementById('placementRegForm').addEventListener('submit', function(e){
+  e.preventDefault();hideAllScreens();document.getElementById('placementDashboard').style.display='flex';renderPlacementPosts();
+});
+
+/* PASSION REGISTRATION */
+document.getElementById('passionRegForm').addEventListener('submit', function(e){
+  e.preventDefault();hideAllScreens();document.getElementById('passionDashboard').style.display='flex';showPassionPostForm();
+});
+
+/* COMPANY DASHBOARD */
+function showPostForm(){
+  const content=document.createElement('div');content.className='dashboard-card';
+  content.innerHTML=`<h2>Post a New Internship / Training</h2>
+  <form id="postForm">
+    <label>Title</label><input type="text" id="title" required>
+    <label>Skills</label><input type="text" id="skills">
+    <label>Duration</label><input type="text" id="duration">
+    <label>Stipend</label><input type="text" id="stipend">
+    <label>Mode</label><select id="mode"><option>Remote</option><option>On-site</option><option>Hybrid</option></select>
+    <label>Company-provided CIN (optional)</label><input type="text" id="cin">
+    <label>Description</label><textarea id="desc" rows="3"></textarea>
+    <label>Eligibility</label><input type="text" id="eligibility">
+    <label>Positions</label><input type="number" id="positions">
+    <button type="submit">Post Internship</button>
+  </form>`;
+  const container=document.getElementById('dashboardContent');container.innerHTML='';container.appendChild(content);
+
+  document.getElementById('postForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const postObj={
+      id:Date.now().toString(36),
+      title:document.getElementById('title').value.trim(),
+      skills:document.getElementById('skills').value.trim(),
+      duration:document.getElementById('duration').value.trim(),
+      stipend:document.getElementById('stipend').value.trim(),
+      mode:document.getElementById('mode').value,
+      cin:document.getElementById('cin').value.trim(),
+      desc:document.getElementById('desc').value.trim(),
+      eligibility:document.getElementById('eligibility').value.trim(),
+      positions:document.getElementById('positions').value
+    };
+    allPosts.push(postObj);placementPosts.push(postObj);
+    document.getElementById('companySuccess').classList.add('show');setTimeout(()=>document.getElementById('companySuccess').classList.remove('show'),2600);
+    renderPlacementPosts();this.reset();
+  });
+}
+function showCompanyPostings(){
+  const container=document.getElementById('dashboardContent');container.innerHTML='<h2>Previous Postings</h2>';
+  const grid=document.createElement('div');grid.className='cards-grid';
+  if(allPosts.length===0){grid.innerHTML='<p style="padding:1rem;color:#081F62">No posts yet.</p>';}
+  else{allPosts.forEach(p=>{const card=document.createElement('div');card.className='card';
+    card.innerHTML=`<h3 style="color:#081F62">${escapeHtml(p.title)}</h3>
+    <p><b>Skills:</b> ${escapeHtml(p.skills)}</p>
+    <p><b>Duration:</b> ${escapeHtml(p.duration)}</p>
+    <p><b>Stipend:</b> ${escapeHtml(p.stipend)}</p>
+    <p><b>Mode:</b> ${escapeHtml(p.mode)}</p>
+    <p style="font-size:0.9rem;color:#666;"><b>CIN:</b> ${escapeHtml(p.cin||'Not provided')}</p>`;grid.appendChild(card);});}
+  container.appendChild(grid);
+}
+function showCompanyProfile(){const container=document.getElementById('dashboardContent');container.innerHTML=`<div class="dashboard-card"><h2>Company Profile</h2>
+<p><b>Company Name:</b> (from registration)</p>
+<p><b>Industry:</b> (from registration)</p>
+<p><b>Email:</b> (from registration)</p>
+<p><b>Location:</b> (from registration)</p>
+<p><b>Contact:</b> (from registration)</p></div>`;}
+
+/* PASSION PATHS DASHBOARD */
+function showPassionPostForm(){
+  const content=document.createElement('div');content.className='dashboard-card';
+  content.innerHTML=`<h2>Post a New Opportunity</h2>
+  <form id="ppPostForm">
+    <label>Title</label><input type="text" id="pp_title" required>
+    <label>Skills</label><input type="text" id="pp_skills">
+    <label>Duration</label><input type="text" id="pp_duration">
+    <label>Stipend</label><input type="text" id="pp_stipend">
+    <label>Mode</label><select id="pp_mode"><option>Remote</option><option>On-site</option><option>Hybrid</option></select>
+    <label>Description</label><textarea id="pp_desc" rows="3"></textarea>
+    <label>Eligibility</label><input type="text" id="pp_eligibility">
+    <label>Positions</label><input type="number" id="pp_positions">
+    <button type="submit">Post Opportunity</button>
+  </form>`;
+  const container=document.getElementById('passionContent');container.innerHTML='';container.appendChild(content);
+
+  document.getElementById('ppPostForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const postObj={
+      id:Date.now().toString(36),
+      title:document.getElementById('pp_title').value.trim(),
+      skills:document.getElementById('pp_skills').value.trim(),
+      duration:document.getElementById('pp_duration').value.trim(),
+      stipend:document.getElementById('pp_stipend').value.trim(),
+      mode:document.getElementById('pp_mode').value,
+      desc:document.getElementById('pp_desc').value.trim(),
+      eligibility:document.getElementById('pp_eligibility').value.trim(),
+      positions:document.getElementById('pp_positions').value
+    };
+    passionPosts.push(postObj);placementPosts.push(postObj);
+    document.getElementById('passionSuccess').classList.add('show');setTimeout(()=>document.getElementById('passionSuccess').classList.remove('show'),2600);
+    renderPassionPrevious();this.reset();
+  });
+}
+
+function showPassionPrevious(){
+  const container=document.getElementById('passionContent');container.innerHTML='<h2>Previous Opportunities</h2>';
+  const grid=document.createElement('div');grid.className='cards-grid';
+  if(passionPosts.length===0){grid.innerHTML='<p style="padding:1rem;color:#081F62">No opportunities yet.</p>';}
+  else{passionPosts.forEach(p=>{const card=document.createElement('div');card.className='card';
+    card.innerHTML=`<h3 style="color:#081F62">${escapeHtml(p.title)}</h3>
+    <p><b>Skills:</b> ${escapeHtml(p.skills)}</p>
+    <p><b>Duration:</b> ${escapeHtml(p.duration)}</p>
+    <p><b>Stipend:</b> ${escapeHtml(p.stipend)}</p>
+    <p><b>Mode:</b> ${escapeHtml(p.mode)}</p>`;grid.appendChild(card);});}
+  container.appendChild(grid);
+}
+function showPassionProfile(){const container=document.getElementById('passionContent');container.innerHTML=`<div class="dashboard-card"><h2>Passion Paths Profile</h2>
+<p><b>Name:</b> (from registration)</p>
+<p><b>Email:</b> (from registration)</p>
+<p><b>Passion Area:</b> (from registration)</p>
+<p><b>Skills/Experience:</b> (from registration)</p></div>`;}
+
+/* PLACEMENT DASHBOARD */
+function renderPlacementPosts(){
+  const container=document.getElementById('placementPostsContainer');container.innerHTML='';
+  if(placementPosts.length===0){container.innerHTML='<p style="color:#081F62">No posts available yet.</p>';return;}
+  placementPosts.forEach(p=>{
+    const card=document.createElement('div');card.className='placement-card';
+    card.innerHTML=`<h3>${escapeHtml(p.title)}</h3><p><b>Skills:</b> ${escapeHtml(p.skills||'N/A')}</p>
+    <p><b>Duration:</b> ${escapeHtml(p.duration||'N/A')}</p>
+    <p><b>Stipend:</b> ${escapeHtml(p.stipend||'N/A')}</p>
+    <p><b>Mode:</b> ${escapeHtml(p.mode||'N/A')}</p>
+    <p><b>Description:</b> ${escapeHtml(p.desc||'N/A')}</p>
+    <p><b>Eligibility:</b> ${escapeHtml(p.eligibility||'N/A')}</p>`;
+    container.appendChild(card);
+  });
+}
+function scrollToPlacementSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+function showPlacementProfile(){alert('Profile view is under development.');}
+
+/* CIN verification mockup */
+function placementCheckCIN(){const cin=document.getElementById('cinSearchInput').value.trim();document.getElementById('cinResult').innerText=cin?'CIN '+cin+' is valid ✅':'Enter a valid CIN.';}
+
+/* Escape HTML for security */
+function escapeHtml(text){return text.replace(/[&<>"']/g, function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];});}
+</script>
+
+</body>
+</html>
+

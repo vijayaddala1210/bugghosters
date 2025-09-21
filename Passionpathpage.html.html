@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passion Paths - Internship & Training Portal</title>
+<style>
+/* Base styling same as main page */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body{background:#FEFEFE;color:#535F80;display:flex;flex-direction:column;min-height:100vh;}
+header{background:#051747;padding:1.5rem 2rem;text-align:center;color:#FEFEFE;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+header h1{font-size:2rem;font-weight:bold;margin-bottom:0.5rem;color:#E7E9F0;}
+header p{font-size:1rem;color:#21e6c1;letter-spacing:1px;}
+.container{flex:1;display:flex;flex-direction:column;align-items:center;padding:3rem 2rem;text-align:center;}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;width:100%;max-width:1000px;margin-top:2rem;}
+.card{background:#E7E9F0;padding:2rem 1.5rem;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,0.12);transition:all 0.3s ease;cursor:pointer;text-align:center;min-height:200px;}
+.card span.symbol{font-size:2.5rem;display:block;margin-bottom:0.8rem;color:#081F62;}
+.card h2{font-size:1.6rem;color:#081F62;margin-bottom:1rem;}
+.card p{font-size:1rem;color:#535F80;line-height:1.4;}
+.card:hover{background:linear-gradient(145deg,#081F62,#051747);transform:translateY(-8px) scale(1.02);box-shadow:0 12px 30px rgba(0,0,0,0.25);}
+.card:hover h2,.card:hover p,.card:hover span.symbol{color:#FEFEFE;}
+
+/* dashboard style */
+.dashboard-container{width:100%;max-width:920px;margin:2rem auto;padding:1rem;display:flex;flex-direction:column;align-items:center;}
+.dashboard-top{display:flex;gap:10px;justify-content:center;margin-bottom:1.2rem;flex-wrap:wrap;}
+.dashboard-top button{min-width:140px;padding:8px 12px;font-size:0.92rem;border-radius:6px;border:none;cursor:pointer;background:linear-gradient(145deg,#081F62,#051747);color:#FEFEFE;font-weight:600;}
+.dashboard-top button:hover{transform:scale(1.02);}
+.dashboard-content{width:100%;}
+.dashboard-card{background:#E7E9F0;padding:2rem;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.15);margin-bottom:1.4rem;}
+.dashboard-card h2{text-align:center;margin-bottom:1rem;color:#081F62;}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%;}
+.cards-grid .card{min-height:160px;padding:1rem;}
+.success-msg{background:#21e6c1;color:#051747;padding:0.5rem 1rem;border-radius:8px;margin-top:1rem;text-align:center;opacity:0;transition:all 0.45s ease;position:relative;}
+
+/* footer */
+footer{background:#051747;color:#FEFEFE;text-align:center;padding:1.2rem;margin-top:1.2rem;font-size:0.95rem;}
+footer a{color:#21e6c1;text-decoration:none;margin:0 10px;font-weight:500;}
+footer a:hover{text-decoration:underline;}
+
+/* responsive */
+@media(max-width:900px){.cards-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:600px){.categories{grid-template-columns:1fr 1fr;}.cards-grid{grid-template-columns:1fr;}}
+/* Post Opportunity form styling aligned like company page */
+#ppForm{display:flex;flex-direction:column;gap:12px;}
+#ppForm label{font-weight:600;text-align:left;}
+#ppForm input, #ppForm select, #ppForm textarea, #ppForm button{padding:8px 10px;font-size:0.95rem;border-radius:6px;border:1px solid #ccc;width:100%;}
+#ppForm button{background:linear-gradient(145deg,#081F62,#051747);color:#FEFEFE;border:none;cursor:pointer;font-weight:600;}
+#ppForm button:hover{transform:scale(1.02);}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🎨 Passion Paths Portal</h1>
+  <p>Explore creative and non-technical opportunities</p>
+</header>
+
+<div class="dashboard-container" id="passionDashboard" style="margin-top:2rem;">
+    <div class="dashboard-top">
+      <button onclick="showPostForm()">Post Opportunity</button>
+      <button onclick="showPreviousOpportunities()">Previous Opportunities</button>
+      <button onclick="showProfile()">Profile</button>
+      <button onclick="logoutToMain()">Logout</button>
+    </div>
+    <div class="dashboard-content" id="passionContent"></div>
+</div>
+
+<footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+</footer>
+
+<script>
+let passionPosts = [];
+
+function showPostForm(){
+  const content = document.getElementById('passionContent');
+  content.innerHTML = `
+    <div class="dashboard-card" style="max-width:600px;margin:0 auto;"> 
+      <h2>Post a New Passion Opportunity</h2>
+      <form id="ppForm">
+        <label>Title</label><input type="text" id="pp_title" required>
+        <label>Skills / Requirements</label><input type="text" id="pp_skills">
+        <label>Duration</label><input type="text" id="pp_duration">
+        <label>Mode</label>
+        <select id="pp_mode"><option>Remote</option><option>On-site</option><option>Hybrid</option></select>
+        <label>Description</label><textarea id="pp_desc" rows="3"></textarea>
+        <label>Positions</label><input type="number" id="pp_positions">
+        <button type="submit">Post Opportunity</button>
+      </form>
+      <div class="success-msg" id="ppFormSuccess" style="margin-top:12px;">Opportunity successfully posted</div>
+    </div>
+  `;
+
+  document.getElementById('ppFormSuccess').style.opacity = '0';
+
+  document.getElementById('ppForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const postObj = {
+      id: Date.now().toString(36),
+      title: document.getElementById('pp_title').value.trim(),
+      skills: document.getElementById('pp_skills').value.trim(),
+      duration: document.getElementById('pp_duration').value.trim(),
+      mode: document.getElementById('pp_mode').value,
+      desc: document.getElementById('pp_desc').value.trim(),
+      positions: document.getElementById('pp_positions').value
+    };
+    passionPosts.push(postObj);
+
+    // show success inside card
+    const msg = document.getElementById('ppFormSuccess');
+    msg.style.opacity = '1';
+    setTimeout(()=> msg.style.opacity = '0', 2600);
+
+    this.reset();
+
+    // automatically go to Previous Opportunities after submission
+    showPreviousOpportunities();
+  });
+}
+
+function showPreviousOpportunities(){
+  const content = document.getElementById('passionContent');
+  content.innerHTML = '<h2>Previous Opportunities</h2>';
+  const grid = document.createElement('div');
+  grid.className = 'cards-grid';
+  if(passionPosts.length === 0){
+    grid.innerHTML = '<p style="padding:1rem;color:#081F62">No opportunities yet.</p>';
+  } else {
+    passionPosts.forEach(p=>{
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <h3 style="color:#081F62">${escapeHtml(p.title)}</h3>
+        <p><b>Skills / Requirements:</b> ${escapeHtml(p.skills)}</p>
+        <p><b>Duration:</b> ${escapeHtml(p.duration)}</p>
+        <p><b>Mode:</b> ${escapeHtml(p.mode)}</p>
+        <p style="margin-top:6px;"><b>Description:</b> ${escapeHtml(p.desc)}</p>
+      `;
+      grid.appendChild(card);
+    });
+  }
+  content.appendChild(grid);
+}
+
+function showProfile(){
+  const content = document.getElementById('passionContent');
+  content.innerHTML = `
+    <div class="dashboard-card">
+      <h2>Profile</h2>
+      <p><b>Name:</b> (to be added)</p>
+      <p><b>Email:</b> (to be added)</p>
+      <p><b>Contact:</b> (to be added)</p>
+      <p><b>Passion Area:</b> (to be added)</p>
+      <p><b>Location:</b> (to be added)</p>
+    </div>
+  `;
+}
+
+/* Logout function to main page */
+function logoutToMain(){
+  alert('Logging out...'); // placeholder, can navigate to main page
+}
+
+/* Small HTML escape utility */
+function escapeHtml(unsafe){
+  if(!unsafe && unsafe !== 0) return '';
+  return String(unsafe)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+</script>
+
+</body>
+</html>
