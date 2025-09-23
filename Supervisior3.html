@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Supervisor Dashboard</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Body & Header */
+body {
+  background: #FEFEFE;
+  color: #535F80;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background: #051747;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #FEFEFE;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+header h1 {
+  font-size: 1.8rem;
+  color: #E7E9F0;
+}
+
+.profile-icon {
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #FEFEFE;
+  background-color: #081F62;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.profile-icon:hover { transform: scale(1.2); }
+
+/* Profile Panel */
+.profile-details {
+  position: fixed;
+  top: 70px;
+  right: -350px;
+  width: 300px;
+  background: #081F62;
+  color: #FEFEFE;
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: right 0.4s ease-in-out;
+  z-index: 2000;
+}
+.profile-details.active { right: 20px; }
+.logout-btn {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.6rem;
+  font-weight: bold;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #21e6c1;
+  color: #051747;
+  transition: background 0.3s ease;
+}
+.logout-btn:hover { background: #1ac5a1; }
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: 1.8rem;
+  margin: 2rem;
+}
+
+.card {
+  background: #E7E9F0;
+  padding: 1.8rem 1.5rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-align: center;
+  min-height: 180px;
+}
+.card span.symbol {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 0.8rem;
+  color: #081F62;
+}
+.card h2 { color: #081F62; font-size: 1.3rem; margin-bottom: 0.5rem; }
+.card p { color: #535F80; font-size: 0.95rem; line-height:1.4; }
+.card:hover {
+  background: linear-gradient(145deg, #081F62, #051747);
+  transform: translateY(-6px) scale(1.02);
+}
+.card:hover h2, .card:hover p, .card:hover span.symbol { color: #FEFEFE; }
+
+/* Sections */
+.section {
+  display: none;
+  margin: 2rem;
+  padding: 2rem;
+  background: #FEFEFE;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  animation: fadeIn 0.4s ease-in-out;
+}
+.section.active { display: block; }
+@keyframes fadeIn { from {opacity:0; transform: translateY(20px);} to {opacity:1; transform: translateY(0);} }
+
+/* Student Cards */
+.student-card {
+  background: #E7E9F0;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+.student-card:hover { transform: translateY(-3px); }
+
+.student-actions button {
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  margin-left: 5px;
+  transition: all 0.3s ease;
+}
+.view-resume { background: #081F62; color: #FEFEFE; }
+.accept { background: #21e6c1; color: #051747; }
+.reject { background: #dc3545; color: #FEFEFE; }
+.student-actions button:hover { opacity:0.85; transform: scale(1.05); }
+
+/* Calendar */
+.calendar-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.calendar-nav button { padding: 6px 12px; border-radius:8px; border:none; cursor:pointer; background:#081F62; color:#FEFEFE; font-weight:bold; }
+.calendar-nav button:hover { background:#051747; }
+
+.calendar-headers, .calendar { display: grid; grid-template-columns: repeat(7,1fr); gap:5px; }
+.calendar-headers div { font-weight:bold; text-align:center; color:#081F62; }
+.day { padding:0.8rem; text-align:center; border-radius:8px; background:#E7E9F0; cursor:pointer; transition:all 0.2s; }
+.day:hover { background:#c5d9f1; transform: translateY(-2px); }
+.marked { background:#081F62; color:#FEFEFE; font-weight:bold; }
+.empty { background:transparent; cursor:default; }
+
+#taskInfo {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 12px;
+  background:#f0f4f8;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  min-height:80px;
+  font-size:1rem;
+  line-height:1.4;
+}
+
+/* Back button */
+.back-btn {
+  margin-top: 1rem;
+  padding:0.5rem 1rem;
+  border-radius:8px;
+  background:#051747;
+  color:#FEFEFE;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+}
+.back-btn::before { content:"← "; margin-right:4px; }
+.back-btn:hover { background:#081F62; }
+
+/* Feedback textarea */
+.feedback-box textarea {
+  width: 100%;
+  padding:0.5rem;
+  border-radius:8px;
+  border:1px solid #ccc;
+  margin-top:0.5rem;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Supervisor Dashboard</h1>
+  <span class="profile-icon" onclick="toggleProfile()">👤</span>
+</header>
+
+<div class="profile-details" id="profileDetails">
+  <h2>Supervisor Profile</h2>
+  <p><b>Name:</b> Alex Johnson</p>
+  <p><b>Role:</b> Placement Supervisor</p>
+  <p><b>Email:</b> alex.johnson@company.com</p>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="cards" id="cardsContainer">
+  <div class="card" onclick="openSection('shortlisted')"><span class="symbol">📋</span><h2>Shortlisted Students</h2><p>Check students selected by mentor</p></div>
+  <div class="card" onclick="openSection('internships')"><span class="symbol">💼</span><h2>Interviews & Internships</h2><p>View ongoing interviews & internships</p></div>
+  <div class="card" onclick="openSection('calendar')"><span class="symbol">📅</span><h2>Interview Calendar</h2><p>Check upcoming interviews</p></div>
+  <div class="card" onclick="openSection('past')"><span class="symbol">🕒</span><h2>Past Interviews</h2><p>View conducted interviews & feedback</p></div>
+</div>
+
+<!-- Shortlisted Students -->
+<div class="section" id="shortlisted">
+  <h2>Shortlisted Students</h2>
+  <div class="student-card">
+    <div><p><b>Ram</b></p><p>Skills: Java, Python</p></div>
+    <div class="student-actions"><button class="view-resume">View Resume</button><button class="accept">Accept</button><button class="reject">Reject</button></div>
+  </div>
+  <div class="student-card">
+    <div><p><b>Cherry</b></p><p>Skills: C++, ML</p></div>
+    <div class="student-actions"><button class="view-resume">View Resume</button><button class="accept">Accept</button><button class="reject">Reject</button></div>
+  </div>
+  <button class="back-btn" onclick="backToCards()"></button>
+</div>
+
+<!-- Interviews & Internships -->
+<div class="section" id="internships">
+  <h2>Current Interviews & Internships</h2>
+  <div class="student-card"><p><b>Web Development Internship</b><br>Duration: 3 months<br>Stipend: ₹10,000/month</p></div>
+  <div class="student-card"><p><b>AI Research Internship</b><br>Duration: 6 months<br>Stipend: ₹15,000/month</p></div>
+  <button class="back-btn" onclick="backToCards()"></button>
+</div>
+
+<!-- Calendar -->
+<div class="section" id="calendar">
+  <div class="calendar-nav">
+    <button onclick="prevMonth()">&lt;</button>
+    <h2 id="calendarMonth">📅 October 2025</h2>
+    <button onclick="nextMonth()">&gt;</button>
+  </div>
+  <div class="calendar-headers">
+    <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+  </div>
+  <div class="calendar" id="calendarGrid"></div>
+  <div id="taskInfo"></div>
+  <button class="back-btn" onclick="backToCards()"></button>
+</div>
+
+<!-- Past Interviews -->
+<div class="section" id="past">
+  <h2>Past Interviews</h2>
+  <div class="student-card feedback-box">
+    <p><b>Suriya</b></p>
+    <textarea placeholder="Give feedback"></textarea>
+    <button class="accept" onclick="alert('Feedback submitted')">Submit</button>
+  </div>
+  <button class="back-btn" onclick="backToCards()"></button>
+</div>
+
+<script>
+// Profile toggle
+function toggleProfile(){ document.getElementById('profileDetails').classList.toggle('active'); }
+function openSection(id){ document.getElementById('cardsContainer').style.display='grid'; document.querySelectorAll('.section').forEach(s=>s.classList.remove('active')); document.getElementById(id).classList.add('active'); document.getElementById('cardsContainer').style.display='none'; }
+function backToCards(){ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active')); document.getElementById('cardsContainer').style.display='grid'; }
+function logout(){ alert("Logged out"); }
+
+// Calendar
+let currentYear=new Date().getFullYear(); let currentMonth=new Date().getMonth();
+const calendarGrid=document.getElementById('calendarGrid'); const calendarMonthLabel=document.getElementById('calendarMonth'); const taskInfo=document.getElementById('taskInfo');
+const interviewTasks={'2025-10-12':{title:"Interview Ram",steps:["Prepare questions","Set link","Inform student","Conduct interview at 10:00 AM"]},'2025-10-22':{title:"Interview Cherry",steps:["Check resume","Set tasks","Venue confirmation","Conduct interview at 2:00 PM"]}};
+function updateCalendar(){
+const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
+calendarMonthLabel.textContent=`📅 ${monthNames[currentMonth]} ${currentYear}`;
+calendarGrid.innerHTML=''; const firstDay=new Date(currentYear,currentMonth,1).getDay();
+const daysInMonth=new Date(currentYear,currentMonth+1,0).getDate();
+for(let i=0;i<firstDay;i++){ const empty=document.createElement('div'); empty.classList.add('empty'); calendarGrid.appendChild(empty);}
+for(let d=1;d<=daysInMonth;d++){ const dateStr=`${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+const dayDiv=document.createElement('div'); dayDiv.classList.add('day'); dayDiv.textContent=d;
+if(interviewTasks[dateStr]){ dayDiv.classList.add('marked'); dayDiv.addEventListener('click',()=>showTaskInfo(dateStr));}
+calendarGrid.appendChild(dayDiv);}
+taskInfo.textContent='';}
+function showTaskInfo(dateStr){ if(interviewTasks[dateStr]){ const t=interviewTasks[dateStr]; let content=t.title+"\n"; t.steps.forEach(s=>{ content+=s+"\n";}); taskInfo.textContent=content;} else taskInfo.textContent="No scheduled interviews/tasks"; }
+function prevMonth(){ currentMonth--; if(currentMonth<0){currentMonth=11; currentYear--;} updateCalendar();}
+function nextMonth(){ currentMonth++; if(currentMonth>11){currentMonth=0; currentYear++;} updateCalendar();}
+updateCalendar();
+</script>
+</body>
+</html>

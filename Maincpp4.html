@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Internship & Placement Portal - Combined</title>
+<style>
+/* ---------- Shared styles (from your combined file) ---------- */
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+body{background:#FEFEFE;color:#535F80;display:flex;flex-direction:column;min-height:100vh;}
+header{background:#051747;padding:1.5rem 2rem;text-align:center;color:#FEFEFE;box-shadow:0 4px 12px rgba(0,0,0,0.3);}
+header h1{font-size:2rem;font-weight:bold;margin-bottom:0.5rem;color:#E7E9F0;}
+header p{font-size:1rem;color:#21e6c1;letter-spacing:1px;}
+.container{flex:1;display:flex;flex-direction:column;align-items:center;padding:3rem 2rem;text-align:center;}
+.categories{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;width:100%;max-width:1000px;margin-top:2rem;}
+.card{background:#E7E9F0;padding:2rem 1.5rem;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,0.12);transition:all 0.3s ease;cursor:pointer;text-align:center;min-height:200px;}
+.card span.symbol{font-size:2.5rem;display:block;margin-bottom:0.8rem;color:#081F62;}
+.card h2{font-size:1.6rem;color:#081F62;margin-bottom:1rem;}
+.card p{font-size:1rem;color:#535F80;line-height:1.4;}
+.card:hover{background:linear-gradient(145deg,#081F62,#051747);transform:translateY(-8px) scale(1.02);box-shadow:0 12px 30px rgba(0,0,0,0.25);}
+.card:hover h2,.card:hover p,.card:hover span.symbol{color:#FEFEFE;}
+.form-container,.dashboard-container,.logout-container{display:flex;flex-direction:column;align-items:center;padding:2rem;max-width:900px;margin:2rem auto;width:92%;flex:1;position:relative;}
+.form-card,.dashboard-card{background:#E7E9F0;padding:2rem;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.15);width:100%;margin-bottom:1.4rem;}
+.form-card h2,.dashboard-card h2{text-align:center;margin-bottom:1rem;color:#081F62;}
+label{display:block;margin-bottom:0.3rem;font-weight:600;color:#333;}
+input,textarea,select,button{width:100%;padding:0.8rem;margin-bottom:1rem;border-radius:8px;font-size:1rem;outline:none;border:1px solid #ccc;transition:all 0.25s ease;}
+input:focus,textarea:focus,select:focus{border-color:#21e6c1;}
+button{border:none;cursor:pointer;font-weight:600;transition:0.2s;background:linear-gradient(145deg,#081F62,#051747);color:#FEFEFE;}
+button:hover{transform:scale(1.02);}
+.dashboard-top{display:flex;gap:10px;justify-content:center;margin-bottom:1.2rem;flex-wrap:wrap;}
+.dashboard-top button{min-width:120px;padding:8px 12px;font-size:0.92rem;border-radius:6px;}
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;width:100%;}
+.cards-grid .card{min-height:160px;padding:1rem;}
+.placement-card{border:1px solid #ccc;padding:12px;border-radius:10px;margin-bottom:1rem;background:#F7F8FB;}
+.placement-card h3{color:#081F62;margin-bottom:0.4rem;}
+.placement-card p{font-size:0.95rem;margin:3px 0;color:#333;}
+.placement-card .post-actions{margin-top:8px;display:flex;gap:8px;}
+.small-btn{padding:6px 10px;font-size:0.85rem;border-radius:6px;border:none;cursor:pointer;}
+.approve-btn{background:#21e6c1;color:#051747;}
+.reject-btn{background:#e74c3c;color:#fff;}
+.cin-checker{padding:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.cin-checker input{width:320px;max-width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;}
+.cin-checker button{padding:8px 12px;border-radius:6px;border:none;background:#21e6c1;color:#051747;font-weight:700;cursor:pointer;}
+.cin-result{margin-top:8px;font-weight:700;font-size:0.95rem;}
+table{width:100%;margin:12px 0;border-collapse:collapse;background-color:white;border-radius:6px;overflow:hidden;}
+th,td{border:1px solid #ddd;padding:8px 10px;text-align:left;}
+th{background:#081F62;color:#fff;}
+.success-msg{background:#21e6c1;color:#051747;padding:0.5rem 1rem;border-radius:8px;margin-top:1rem;text-align:center;position:absolute;bottom:-50px;opacity:0;transition:all 0.45s ease;}
+.success-msg.show{opacity:1;bottom:0;}
+footer{background:#051747;color:#FEFEFE;text-align:center;padding:1.2rem;margin-top:1.2rem;font-size:0.95rem;}
+footer a{color:#21e6c1;text-decoration:none;margin:0 10px;font-weight:500;}
+footer a:hover{text-decoration:underline;}
+@media(max-width:900px){.cards-grid{grid-template-columns:repeat(2,1fr);} }
+@media(max-width:600px){.categories{grid-template-columns:1fr 1fr;}.cards-grid{grid-template-columns:1fr;}}
+.verified-badge{display:inline-block;background:#27ae60;color:#fff;padding:3px 8px;border-radius:6px;margin-left:8px;font-weight:700;font-size:0.85rem;}
+
+/* Arrow buttons (Back / Home) added to pages */
+.page-arrow {
+  position: absolute;
+  top: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8,31,98,0.95);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  z-index: 50;
+}
+.page-arrow.left { left: 12px; }
+.page-arrow.right { right: 12px; }
+.page-arrow:hover { transform: translateY(-2px); }
+
+/* Auth overlay (login/register prompt) */
+#authPrompt {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+#authPrompt .card {
+  width: 360px;
+  max-width: 90%;
+  padding: 18px;
+  border-radius: 12px;
+  background: #fff;
+  color: #081F62;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+}
+#authPrompt .card h3 { margin-bottom: 10px; }
+#authPrompt .auth-buttons { display:flex; gap:10px; justify-content:center; margin-top:8px; }
+#authPrompt input { width:100%; padding:8px; margin-top:8px; border-radius:6px; border:1px solid #ccc; }
+#authPrompt .small { padding:6px 10px; font-size:0.95rem; border-radius:6px; cursor:pointer; }
+
+/* ensure auth overlay inner forms use your color theme */
+#authPrompt .login-btn { background:#081F62; color:#fff; border:none; padding:8px 10px; border-radius:6px; }
+#authPrompt .register-btn { background:#21e6c1; color:#051747; border:none; padding:8px 10px; border-radius:6px; }
+
+/* keep student top bar buttons visible (reinforce) */
+.top-bar .nav-menu button { background-color: #21e6c1; color: #051747; border: none; padding: 8px 14px; font-weight: bold; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+
+/* small responsive tweaks */
+@media (max-width: 700px) {
+  .page-arrow { width:32px; height:32px; top:8px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌐 Internship & Placement Portal</h1>
+  <p>Empowering Students, Companies, Mentors, and Institutions Together</p>
+</header>
+
+<!-- MAIN PAGE -->
+<div class="container" id="mainPage">
+  <div class="categories">
+    <div class="card" id="cardCompany" onclick="requireAuth('companyRegistration')">
+      <span class="symbol">🏢</span>
+      <h2>Company</h2>
+      <p>Post internships, industrial training & connect with placement cells.</p>
+    </div>
+
+    <div class="card" id="cardPassion" onclick="requireAuth('passionRegistration')">
+      <span class="symbol">🎭</span>
+      <h2>Passion Paths</h2>
+      <p>Explore non-technical internships and creative opportunities.</p>
+    </div>
+
+    <div class="card" id="cardPlacement" onclick="requireAuth('placementRegistration')">
+      <span class="symbol">🎓</span>
+      <h2>Placement Cell</h2>
+      <p>Verify company posts and manage opportunities for your college.</p>
+    </div>
+
+    <div class="card" onclick="requireAuth('studentRegistration')">
+      <span class="symbol">👩‍🎓</span>
+      <h2>Student</h2>
+      <p>Apply for internships, track applications, contests & certificates.</p>
+    </div>
+
+    <div class="card" onclick="requireAuth('mentorRegistration')">
+      <span class="symbol">🧑‍🏫</span>
+      <h2>Mentor</h2>
+      <p>Review applications, guide students, and provide academic feedback.</p>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- ==== COMPANY REGISTRATION ==== -->
+<div class="form-container" id="companyRegistration" style="display:none;">
+  <div class="page-arrow left" title="Back" onclick="goBack()">←</div>
+  <div class="page-arrow right" title="Main" onclick="logoutToMain()">⤴</div>
+
+  <div class="form-card">
+    <h2>Company Registration</h2>
+    <form id="companyRegForm">
+      <label>Company Name</label><input type="text" id="comp_name" required>
+      <label>Industry</label><input type="text" id="comp_industry" required>
+      <label>Email</label><input type="email" id="comp_email" required>
+      <label>Website</label><input type="text" id="comp_website">
+      <label>Location</label><input type="text" id="comp_location" required>
+      <label>Contact Number</label><input type="text" id="comp_contact" required>
+      <label>Number of Employees</label><input type="number" id="comp_employees" required>
+      <label>Company CIN (optional)</label><input type="text" id="comp_cin">
+      <button type="submit">Register & Continue</button>
+    </form>
+  </div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- ==== COMPANY DASHBOARD ==== -->
+<div class="dashboard-container" id="companyDashboard" style="display:none;">
+  <div class="page-arrow left" title="Back" onclick="goBack()">←</div>
+  <div class="page-arrow right" title="Main" onclick="logoutToMain()">⤴</div>
+
+  <h1>Company Dashboard</h1>
+  <div class="dashboard-top">
+    <button onclick="showCompanyPostForm()">Post Internship</button>
+    <button onclick="showCompanyPostings()">Previous Postings</button>
+    <button onclick="showCompanyProfile()">Profile</button>
+    <button onclick="logoutToMain()">Logout</button>
+  </div>
+  <div class="dashboard-content" id="companyDashboardContent"></div>
+  <div class="success-msg" id="companySuccess">Internship successfully posted</div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- ==== PASSION REGISTRATION ==== -->
+<div class="form-container" id="passionRegistration" style="display:none;">
+  <div class="page-arrow left" title="Back" onclick="goBack()">←</div>
+  <div class="page-arrow right" title="Main" onclick="logoutToMain()">⤴</div>
+
+  <div class="form-card">
+    <h2>Passion Paths Registration</h2>
+    <form id="passionRegForm">
+      <label>Organization / Individual Name</label><input type="text" id="pp_name" required>
+      <label>Area (e.g. Arts, Music, Design)</label><input type="text" id="pp_area" required>
+      <label>Email</label><input type="email" id="pp_email" required>
+      <label>Contact Number</label><input type="text" id="pp_contact" required>
+      <label>Location</label><input type="text" id="pp_location">
+      <label>CIN (optional)</label><input type="text" id="pp_cin">
+      <button type="submit">Register & Continue</button>
+    </form>
+  </div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- ==== PASSION DASHBOARD ==== -->
+<div class="dashboard-container" id="passionDashboard" style="display:none;">
+  <div class="page-arrow left" title="Back" onclick="goBack()">←</div>
+  <div class="page-arrow right" title="Main" onclick="logoutToMain()">⤴</div>
+
+  <h1>Passion Paths Dashboard</h1>
+  <div class="dashboard-top">
+    <button onclick="showPassionPostForm()">Post Opportunity</button>
+    <button onclick="showPassionPostings()">Previous Opportunities</button>
+    <button onclick="showPassionProfile()">Profile</button>
+    <button onclick="logoutToMain()">Logout</button>
+  </div>
+  <div class="dashboard-content" id="passionDashboardContent"></div>
+  <div class="success-msg" id="passionSuccess">Opportunity successfully posted</div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- ==== PLACEMENT REGISTRATION ==== -->
+<div class="form-container" id="placementRegistration" style="display:none;">
+  <div class="page-arrow left" title="Back" onclick="goBack()">←</div>
+  <div class="page-arrow right" title="Main" onclick="logoutToMain()">⤴</div>
+
+  <div class="form-card">
+    <h2>Placement Cell Registration</h2>
+    <form id="placementRegForm">
+      <label>Placement Cell Name / College</label><input type="text" id="pc_name" required>
+      <label>Coordinator Name</label><input type="text" id="pc_coord" required>
+      <label>Email</label><input type="email" id="pc_email" required>
+      <label>Contact</label><input type="text" id="pc_contact" required>
+      <label>Location / Campus</label><input type="text" id="pc_location">
+      <label>Placement CIN (optional)</label><input type="text" id="pc_cin">
+      <button type="submit">Register & Continue</button>
+    </form>
+  </div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- ==== PLACEMENT DASHBOARD ==== -->
+<div class="dashboard-container" id="placementDashboard" style="display:none;">
+  <div class="page-arrow left" title="Back" onclick="goBack()">←</div>
+  <div class="page-arrow right" title="Main" onclick="logoutToMain()">⤴</div>
+
+  <h1>Placement Cell Dashboard</h1>
+  <div class="dashboard-top">
+    <button onclick="scrollToPlacementSection('companyPosts')">Company Posts</button>
+    <button onclick="scrollToPlacementSection('passionPosts')">Passion Opportunities</button>
+    <button onclick="scrollToPlacementSection('placedStudents')">Placed Students</button>
+    <button onclick="scrollToPlacementSection('unplacedStudents')">Unplaced Students</button>
+    <button onclick="showPlacementProfile()">Profile</button>
+    <button onclick="logoutToMain()">Logout</button>
+  </div>
+
+  <h2 id="companyPosts" style="text-align:left;color:#081F62;margin-top:6px;">🏢 Company Posts</h2>
+  <div id="companyPostsContainer" style="width:100%;max-width:920px;margin-bottom:14px;"></div>
+
+  <h2 id="passionPosts" style="text-align:left;color:#081F62;margin-top:6px;">🎭 Passion Opportunities</h2>
+  <div id="passionPostsContainer" style="width:100%;max-width:920px;margin-bottom:14px;"></div>
+
+  <h2 id="placedStudents" style="text-align:left;color:#081F62;margin-top:6px;">🎓 Placed Students</h2>
+  <div style="width:100%;max-width:920px;">
+    <table id="placedStudentsTable">
+      <thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <h2 id="unplacedStudents" style="text-align:left;color:#081F62;margin-top:6px;">📉 Unplaced Students</h2>
+  <div style="width:100%;max-width:920px;margin-bottom:12px;">
+    <table id="unplacedStudentsTable">
+      <thead><tr><th>Name</th><th>Company</th><th>Role</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- ==== STUDENT REGISTRATION ==== -->
+<div class="form-container" id="studentRegistration" style="display:none;">
+  <div class="page-arrow left" title="Back" onclick="goBack()">←</div>
+  <div class="page-arrow right" title="Main" onclick="logoutToMain()">⤴</div>
+
+  <div class="form-card">
+    <h2>Student Registration</h2>
+    <form id="studentRegForm">
+      <label>Full Name</label><input type="text" id="stu_name" required>
+      <label>Email</label><input type="email" id="stu_email" required>
+      <label>Contact Number</label><input type="text" id="stu_contact" required>
+      <label>College / Institution</label><input type="text" id="stu_college" required>
+      <label>Field / Branch</label><input type="text" id="stu_field" required>
+      <button type="submit">Register & Continue</button>
+    </form>
+  </div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- ==== STUDENT DASHBOARD (full student UI preserved) ==== -->
+<div class="dashboard-container" id="studentDashboard" style="display:none;">
+  <div class="page-arrow left" title="Back" onclick="goBack()">←</div>
+  <div class="page-arrow right" title="Main" onclick="logoutToMain()">⤴</div>
+
+  <h1>Student Dashboard</h1>
+
+  <div id="studentUI" style="width:100%;max-width:1000px;">
+    <!-- START student page content (exactly as you provided) -->
+    <div class="top-bar" style="background-color:#051747;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;position:relative;">
+      <div class="title" style="font-size:22px;font-weight:bold;text-align:center;flex:1;">🎓 Student Dashboard</div>
+      <div class="nav-menu" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button onclick="scrollToSection('student-company-posts')" style="background-color:#21e6c1;border:none;color:#051747;padding:8px 14px;border-radius:5px;font-weight:bold;cursor:pointer;">Verified Posts</button>
+        <button onclick="scrollToSection('student-application-tracker')" style="background-color:#21e6c1;border:none;color:#051747;padding:8px 14px;border-radius:5px;font-weight:bold;cursor:pointer;">Application Tracker</button>
+        <button onclick="scrollToSection('student-certificates')" style="background-color:#21e6c1;border:none;color:#051747;padding:8px 14px;border-radius:5px;font-weight:bold;cursor:pointer;">Certificates</button>
+        <button onclick="scrollToSection('student-performance')" style="background-color:#21e6c1;border:none;color:#051747;padding:8px 14px;border-radius:5px;font-weight:bold;cursor:pointer;">Performance</button>
+        <button onclick="scrollToSection('student-chatbot')" style="background-color:#21e6c1;border:none;color:#051747;padding:8px 14px;border-radius:5px;font-weight:bold;cursor:pointer;">AI Chatbot</button>
+        <button onclick="scrollToSection('student-knowledge')" style="background-color:#21e6c1;border:none;color:#051747;padding:8px 14px;border-radius:5px;font-weight:bold;cursor:pointer;">Internship Hub</button>
+        <button onclick="studentLogout()" style="background-color:#21e6c1;border:none;color:#051747;padding:8px 14px;border-radius:5px;font-weight:bold;cursor:pointer;">Logout</button>
+      </div>
+    </div>
+
+    <section id="student-details" style="margin:20px;padding:20px;background:#fff;border-radius:10px;box-shadow:0 5px 10px rgba(0,0,0,0.05);">
+      <h2 style="color:#051747;margin-bottom:15px;">👤 Student Details</h2>
+      <div class="grid-2" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+        <div>
+          <div class="form-group" style="margin-bottom:15px;">
+            <label style="font-weight:bold;">Name</label>
+            <input id="student_name_display" type="text" value="" readonly style="width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;"/>
+          </div>
+          <div class="form-group">
+            <label style="font-weight:bold;">Student ID</label>
+            <input id="student_id_display" type="text" value="STU202509" readonly style="width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;"/>
+          </div>
+          <div class="form-group">
+            <label style="font-weight:bold;">Skills</label>
+            <input id="student_skills_display" type="text" value="Java, ReactJS, Python, SQL" readonly style="width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;"/>
+          </div>
+        </div>
+        <div>
+          <div class="form-group">
+            <label style="font-weight:bold;">Passion Path</label>
+            <input id="student_passion_display" type="text" value="Photography" readonly style="width:100%;padding:8px;border-radius:6px;border:1px solid #ccc;"/>
+          </div>
+          <button class="passion-proof-btn" style="margin-top:8px;background:#21e6c1;color:#051747;padding:6px 10px;border:none;border-radius:5px;cursor:pointer;" onclick="alert('Submit your Instagram/Facebook page as proof!')">Submit Proof</button>
+          <div class="form-group">
+            <label style="font-weight:bold;margin-top:10px;">Resume Upload</label>
+            <input type="file" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="student-company-posts" style="margin:20px;padding:20px;background:#fff;border-radius:10px;box-shadow:0 5px 10px rgba(0,0,0,0.05);">
+      <h2 style="color:#051747;margin-bottom:15px;">🏢 Verified Company Posts</h2>
+      <div class="company-posts" id="studentCompanyPostsContainer" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;">
+        <!-- Verified posts will be injected here by integration code -->
+      </div>
+    </section>
+
+    <section id="student-application-tracker" style="margin:20px;padding:20px;background:#fff;border-radius:10px;box-shadow:0 5px 10px rgba(0,0,0,0.05);">
+      <h2 style="color:#051747;margin-bottom:15px;">📦 Application Tracker</h2>
+      <div class="application-tracker" style="display:flex;justify-content:space-around;align-items:center;padding:15px 10px;position:relative;flex-wrap:wrap;">
+        <div class="application-step" id="stu_step1" style="position:relative;z-index:2;text-align:center;width:80px;">
+          <i class="fas fa-file-alt" style="font-size:20px;background:#fff;border:2px solid #051747;border-radius:50%;padding:8px;color:#051747;"></i>
+          <span>Applied</span>
+        </div>
+        <div class="application-step" id="stu_step2" style="position:relative;z-index:2;text-align:center;width:80px;">
+          <i class="fas fa-user-check" style="font-size:20px;background:#fff;border:2px solid #051747;border-radius:50%;padding:8px;color:#051747;"></i>
+          <span>Mentor</span>
+        </div>
+        <div class="application-step" id="stu_step3" style="position:relative;z-index:2;text-align:center;width:80px;">
+          <i class="fas fa-user-tie" style="font-size:20px;background:#fff;border:2px solid #051747;border-radius:50%;padding:8px;color:#051747;"></i>
+          <span>Supervisor</span>
+        </div>
+        <div class="application-step" id="stu_step4" style="position:relative;z-index:2;text-align:center;width:80px;">
+          <i class="fas fa-comments" style="font-size:20px;background:#fff;border:2px solid #051747;border-radius:50%;padding:8px;color:#051747;"></i>
+          <span>Interview</span>
+        </div>
+        <div class="application-step" id="stu_step5" style="position:relative;z-index:2;text-align:center;width:80px;">
+          <i class="fas fa-briefcase" style="font-size:20px;background:#fff;border:2px solid #051747;border-radius:50%;padding:8px;color:#051747;"></i>
+          <span>Internship</span>
+        </div>
+        <div class="application-step" id="stu_step6" style="position:relative;z-index:2;text-align:center;width:80px;">
+          <i class="fas fa-certificate" style="font-size:20px;background:#fff;border:2px solid #051747;border-radius:50%;padding:8px;color:#051747;"></i>
+          <span>Certificate</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="student-certificates" style="margin:20px;padding:20px;background:#fff;border-radius:10px;box-shadow:0 5px 10px rgba(0,0,0,0.05);">
+      <h2 style="color:#051747;margin-bottom:15px;">📜 Certificates</h2>
+      <div class="certificate-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;">
+        <div class="certificate-card" onclick="alert('Showing 10th Certificate demo!')" style="background:#eef7fa;border-radius:10px;padding:15px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+          <h4 style="color:#051747;">10th Certificate</h4>
+        </div>
+        <div class="certificate-card" onclick="alert('Showing 12th Certificate demo!')" style="background:#eef7fa;border-radius:10px;padding:15px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+          <h4 style="color:#051747;">12th Certificate</h4>
+        </div>
+        <div class="certificate-card" onclick="alert('Showing Rank Card demo!')" style="background:#eef7fa;border-radius:10px;padding:15px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+          <h4 style="color:#051747;">Rank Card</h4>
+        </div>
+        <div class="certificate-card" onclick="alert('Showing Internship Certificate demo!')" style="background:#eef7fa;border-radius:10px;padding:15px;text-align:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+          <h4 style="color:#051747;">Completed Internship Certificates</h4>
+        </div>
+      </div>
+    </section>
+
+    <section id="student-performance" style="margin:20px;padding:20px;background:#fff;border-radius:10px;box-shadow:0 5px 10px rgba(0,0,0,0.05);">
+      <h2 style="color:#051747;margin-bottom:15px;">🏆 Weekly Performance</h2>
+      <div class="stars" style="font-size:22px;color:gold;">★ ★ ★ ☆ ☆</div>
+      <div class="star-reason" style="margin-top:8px;font-size:14px;color:#555;">Reason: Last week your submissions were in top 3 but missed one project deadline.</div>
+    </section>
+
+    <section id="student-chatbot" style="margin:20px;padding:20px;background:#fff;border-radius:10px;box-shadow:0 5px 10px rgba(0,0,0,0.05);">
+      <h2 style="color:#051747;margin-bottom:15px;">🤖 AI Chatbot Assistant</h2>
+      <textarea id="chatInput" placeholder="Paste your resume or ask: What skills should I add?" style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;"></textarea>
+      <button onclick="chatbotQuery()" style="margin-top:8px;padding:8px 12px;background:#051747;color:#fff;border:none;border-radius:6px;cursor:pointer;">Send</button>
+      <div id="chatResponse" style="margin-top:10px;font-size:15px;"></div>
+    </section>
+
+    <section id="student-knowledge" style="margin:20px;padding:20px;background:#fff;border-radius:10px;box-shadow:0 5px 10px rgba(0,0,0,0.05);">
+      <h2 style="color:#051747;margin-bottom:15px;">📚 Internship Knowledge Hub</h2>
+      <p>Students can post their internship learnings, skills, and courses for juniors to learn in advance.</p>
+      <ul>
+        <li><strong>Frontend Intern:</strong> Learned ReactJS, HTML, CSS</li>
+        <li><strong>Backend Intern:</strong> Learned Java, Spring Boot, SQL</li>
+      </ul>
+    </section>
+
+    <footer style="background:#051747;color:#fff;text-align:center;padding:20px;margin-top:20px;">
+      <p>© 2025 Student Dashboard. Follow us on:
+        <a href="#" target="_blank" style="color:#21e6c1;margin:0 10px;text-decoration:none;font-weight:bold;"><i class="fab fa-instagram"></i> Insta</a>
+        <a href="#" target="_blank" style="color:#21e6c1;margin:0 10px;text-decoration:none;font-weight:bold;"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="#" target="_blank" style="color:#21e6c1;margin:0 10px;text-decoration:none;font-weight:bold;"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </p>
+    </footer>
+    <!-- END student page content -->
+  </div>
+</div>
+
+<!-- ==== MENTOR REGISTRATION ==== -->
+<div class="form-container" id="mentorRegistration" style="display:none;">
+  <div class="page-arrow left" title="Back" onclick="goBack()">←</div>
+  <div class="page-arrow right" title="Main" onclick="logoutToMain()">⤴</div>
+
+  <div class="form-card">
+    <h2>Mentor Registration</h2>
+    <form id="mentorRegForm">
+      <label>Full Name</label><input type="text" id="mentor_name" required>
+      <label>Email</label><input type="email" id="mentor_email" required>
+      <label>Contact Number</label><input type="text" id="mentor_contact" required>
+      <label>Specialization / Field</label><input type="text" id="mentor_field" required>
+      <button type="submit">Register & Continue</button>
+    </form>
+  </div>
+  <footer>
+    © 2025 Internship & Training Portal | All Rights Reserved  
+    <br><a href="#">Contact</a> | <a href="#">Privacy Policy</a>
+  </footer>
+</div>
+
+<!-- ==== MENTOR DASHBOARD (kept intact) ==== -->
+<div class="dashboard-container" id="mentorDashboard" style="display:none;">
+  <div class="page-arrow left" title="Back" onclick="goBack()">←</div>
+  <div class="page-arrow right" title="Main" onclick="logoutToMain()">⤴</div>
+
+  <h1>Mentor Dashboard</h1>
+  <div class="dashboard-top">
+    <button onclick="showMentorApplications()">Student Applications</button>
+    <button onclick="logoutToMain()">Logout</button>
+  </div>
+
+  <div id="mentorUI" style="width:100%;max-width:1000px;">
+    <!-- Mentor content insertion (almost identical to your previous) -->
+    <header style="background:#051747;color:#FEFEFE;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
+      <h1 style="font-size:1.8rem;color:#E7E9F0;">Mentor Dashboard</h1>
+      <div class="profile-container" onclick="toggleProfile()" style="position:relative;cursor:pointer;">
+        <div class="profile-icon" style="width:40px;height:40px;border-radius:50%;background:#081F62;display:flex;align-items:center;justify-content:center;color:#FEFEFE;font-size:20px;">👤</div>
+        <div class="profile-card" id="mentorProfileCard" style="display:none;position:absolute;top:50px;right:0;background:#E7E9F0;border-radius:8px;padding:15px;width:260px;color:#081F62;box-shadow:0 2px 6px rgba(0,0,0,0.2);">
+          <h3>My Details</h3>
+          <hr>
+          <p><strong>Name:</strong> Yasaswi Gurrala</p>
+          <p><strong>Role:</strong> Mentor</p>
+          <p><strong>Email:</strong> mentor@example.com</p>
+          <p><strong>Department:</strong> Computer Science</p>
+          <p><strong>Experience:</strong> 3 Years in Web & App Development</p>
+          <p><strong>Location:</strong> Hyderabad, India</p>
+          <p><strong>Skills:</strong> ReactJS, Python, JavaScript</p>
+          <button class="logout-btn" style="background:#081F62;color:#FEFEFE;border:none;padding:6px 12px;border-radius:4px;cursor:pointer;width:100%;margin-top:10px;" onclick="mentorLogout()">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <nav style="background:#081F62;padding:10px 20px;display:flex;justify-content:center;gap:15px;">
+      <button onclick="showSection('approvalsSection')" style="background:#21e6c1;color:#051747;border:none;padding:8px 16px;border-radius:6px;font-weight:bold;cursor:pointer;">Pending Approvals</button>
+      <button onclick="showSection('approvedSection')" style="background:#21e6c1;color:#051747;border:none;padding:8px 16px;border-radius:6px;font-weight:bold;cursor:pointer;">Approved Students</button>
+      <button onclick="showSection('rejectedSection')" style="background:#21e6c1;color:#051747;border:none;padding:8px 16px;border-radius:6px;font-weight:bold;cursor:pointer;">Rejected Students</button>
+    </nav>
+
+    <main style="padding:20px;">
+      <section id="approvalsSection" class="section active" style="display:block;margin-top:20px;">
+        <h2 style="color:#081F62;margin-bottom:15px;text-align:center;">Pending Approvals</h2>
+        <div class="approval-cards" id="approvalCards" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;"></div>
+      </section>
+
+      <section id="approvedSection" class="section" style="display:none;margin-top:20px;">
+        <h2 style="color:#081F62;margin-bottom:15px;text-align:center;">Approved Students</h2>
+        <div class="approval-cards" id="approvedCards" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;"></div>
+      </section>
+
+      <section id="rejectedSection" class="section" style="display:none;margin-top:20px;">
+        <h2 style="color:#081F62;margin-bottom:15px;text-align:center;">Rejected Students</h2>
+        <div class="approval-cards" id="rejectedCards" style="display:flex;flex-wrap:wrap;gap:20px;justify-content:center;"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ==== AUTH PROMPT OVERLAY (Login/Register prompt used when clicking main cards) ==== -->
+<div id="authPrompt">
+  <div class="card">
+    <h3>Welcome — choose</h3>
+    <p style="font-size:14px;color:#445">Are you an existing user or a new user? Login if you already have an account; Register to create a new account.</p>
+
+    <div id="authChoiceButtons" class="auth-buttons" style="margin-top:12px;">
+      <button class="small login-btn" onclick="showLoginForm()">Login</button>
+      <button class="small register-btn" onclick="showRegisterChoice()">Register</button>
+      <button class="small" onclick="closeAuthPrompt()" style="background:#eee;color:#081F62;border-radius:6px;">Cancel</button>
+    </div>
+
+    <div id="authLoginForm" style="display:none;margin-top:12px;">
+      <input id="authLoginEmail" placeholder="Email" type="email" />
+      <input id="authLoginPass" placeholder="Password" type="password" />
+      <div style="display:flex;gap:8px;margin-top:8px;justify-content:center;">
+        <button class="small login-btn" onclick="performLogin()">Login</button>
+        <button class="small" onclick="closeAuthPrompt()" style="background:#eee;color:#081F62;border-radius:6px;">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- Global data stores & helpers (integration layer) ---------- */
+let companyPosts = [], passionPosts = [], approvedCompanyPosts = [], approvedPassionPosts = [];
+let students = []; // { name, email, applied: [ {title, source} ] }
+let mentors = [];  // { name, email, students: [...] }
+
+// keep navigation history to implement the Back arrow
+let pageHistory = [];
+let currentPage = 'mainPage';
+function pushHistory(from, to){
+  if(from && from !== to){
+    pageHistory.push(from);
+  }
+}
+function goBack(){
+  const previous = pageHistory.pop();
+  if(previous){
+    hideAllPages();
+    document.getElementById(previous).style.display = 'flex';
+    currentPage = previous;
+  } else {
+    // if no history, go to main
+    hideAllPages();
+    document.getElementById('mainPage').style.display = 'flex';
+    currentPage = 'mainPage';
+  }
+}
+
+/* Show/hide helpers */
+function hideAllPages(){
+  document.querySelectorAll('.form-container, .dashboard-container, .container').forEach(e=>e.style.display='none');
+}
+
+/* navigateTo helper: pushes history and shows a page */
+function navigateTo(pageId){
+  pushHistory(currentPage, pageId);
+  hideAllPages();
+  const el = document.getElementById(pageId);
+  if(el) el.style.display = 'flex';
+  currentPage = pageId;
+}
+function logoutToMain(){ hideAllPages(); document.getElementById('mainPage').style.display='flex'; currentPage='mainPage'; pageHistory=[]; }
+
+/* ---------- AUTH overlay functions ---------- */
+let authTarget = null; // when user clicks card, we remember target registration/dashboard id
+function requireAuth(targetPageId){
+  authTarget = targetPageId;
+  document.getElementById('authPrompt').style.display = 'flex';
+}
+function closeAuthPrompt(){ document.getElementById('authPrompt').style.display = 'none'; document.getElementById('authLoginForm').style.display='none'; document.getElementById('authChoiceButtons').style.display='flex'; }
+function showLoginForm(){ document.getElementById('authChoiceButtons').style.display='none'; document.getElementById('authLoginForm').style.display='block'; }
+function showRegisterChoice(){
+  // direct to registration for target
+  closeAuthPrompt();
+  navigateTo(authTarget);
+}
+function performLogin(){
+  // simulated login: just close and open dashboard corresponding to authTarget type
+  const email = document.getElementById('authLoginEmail').value || 'user@example.com';
+  closeAuthPrompt();
+  // determine which dashboard to open based on authTarget
+  if(!authTarget) authTarget='mainPage';
+  if(authTarget === 'companyRegistration' || authTarget === 'companyDashboard') {
+    navigateTo('companyDashboard');
+    showCompanyPostings();
+  } else if(authTarget === 'passionRegistration' || authTarget === 'passionDashboard') {
+    navigateTo('passionDashboard');
+    showPassionPostings();
+  } else if(authTarget === 'placementRegistration' || authTarget === 'placementDashboard') {
+    navigateTo('placementDashboard');
+    renderPlacementDashboard();
+  } else if(authTarget === 'studentRegistration' || authTarget === 'studentDashboard') {
+    // if login as student, ensure a minimal student exists
+    if(students.length === 0) students.push({name: 'Student User', email, applied: []});
+    navigateTo('studentDashboard');
+    // set display name if possible
+    document.getElementById('student_name_display').value = students[students.length-1].name || 'Student User';
+    injectApprovedPostsToStudent();
+  } else if(authTarget === 'mentorRegistration' || authTarget === 'mentorDashboard') {
+    if(mentors.length === 0) mentors.push({name: 'Mentor User', email, students: []});
+    navigateTo('mentorDashboard');
+    renderMentorCards();
+  } else {
+    navigateTo('mainPage');
+  }
+}
+
+/* ---------- Registration openers (use navigateTo to maintain history) ---------- */
+function openCompanyRegistration(){ navigateTo('companyRegistration'); document.getElementById('companyRegForm').reset(); }
+function openPassionRegistration(){ navigateTo('passionRegistration'); document.getElementById('passionRegForm').reset(); }
+function openPlacementRegistration(){ navigateTo('placementRegistration'); document.getElementById('placementRegForm').reset(); }
+function openStudentRegistration(){ navigateTo('studentRegistration'); document.getElementById('studentRegForm').reset(); }
+function openMentorRegistration(){ navigateTo('mentorRegistration'); document.getElementById('mentorRegForm').reset(); }
+
+/* ---------------- COMPANY registration -> dashboard flow ---------------- */
+document.getElementById('companyRegForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  navigateTo('companyDashboard');
+  showCompanyPostForm();
+});
+
+/* ---------------- PASSION registration -> dashboard flow ---------------- */
+document.getElementById('passionRegForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  navigateTo('passionDashboard');
+  showPassionPostForm();
+});
+
+/* ---------------- PLACEMENT registration -> dashboard flow ---------------- */
+document.getElementById('placementRegForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  navigateTo('placementDashboard');
+  renderPlacementDashboard();
+});
+
+/* ---------------- STUDENT registration -> show Student dashboard (student UI preserved) ---------------- */
+document.getElementById('studentRegForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('stu_name').value;
+  const email = document.getElementById('stu_email').value;
+  students.push({ name, email, applied: [] });
+  navigateTo('studentDashboard');
+  document.getElementById('student_name_display').value = name;
+  document.getElementById('student_id_display').value = 'STU' + (Math.floor(Math.random()*900000)+100000);
+  injectApprovedPostsToStudent();
+});
+
+/* ---------------- MENTOR registration -> show Mentor dashboard ---------------- */
+document.getElementById('mentorRegForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('mentor_name').value;
+  const email = document.getElementById('mentor_email').value;
+  mentors.push({ name, email, students: [] });
+  navigateTo('mentorDashboard');
+  renderMentorCards();
+});
+
+/* ---------------- COMPANY DASHBOARD (unchanged internals, just wiring) ---------------- */
+function showCompanyPostForm(){
+  const container=document.getElementById('companyDashboardContent');
+  container.innerHTML=`<div class="form-card">
+    <h2>Post Internship</h2>
+    <form id="companyPostForm">
+      <label>Title</label><input type="text" id="post_title" required>
+      <label>Skills Required</label><input type="text" id="post_skills" required>
+      <label>Duration</label><input type="text" id="post_duration" required>
+      <label>Stipend</label><input type="text" id="post_stipend">
+      <label>Description</label><textarea id="post_desc" required></textarea>
+      <label>Positions</label><input type="number" id="post_positions" required>
+      <button type="submit">Post Internship</button>
+    </form>
+  </div>`;
+  document.getElementById('companyPostForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const post={ title:document.getElementById('post_title').value,
+                 skills:document.getElementById('post_skills').value,
+                 duration:document.getElementById('post_duration').value,
+                 stipend:document.getElementById('post_stipend').value,
+                 desc:document.getElementById('post_desc').value,
+                 positions:document.getElementById('post_positions').value,
+                 approved:false };
+    companyPosts.push(post);
+    document.getElementById('companySuccess').classList.add('show');
+    setTimeout(()=>document.getElementById('companySuccess').classList.remove('show'),2000);
+  });
+}
+function showCompanyPostings(){
+  const container=document.getElementById('companyDashboardContent');
+  if(companyPosts.length===0){container.innerHTML="<p>No posts yet.</p>";return;}
+  container.innerHTML="";
+  companyPosts.forEach((p,i)=>{
+    const div=document.createElement('div');div.className='placement-card';
+    div.innerHTML=`<h3>${p.title}</h3>
+      <p>Skills: ${p.skills}</p>
+      <p>Duration: ${p.duration}</p>
+      <p>Stipend: ${p.stipend}</p>
+      <p>Positions: ${p.positions}</p>
+      <p>Description: ${p.desc}</p>`;
+    container.appendChild(div);
+  });
+}
+function showCompanyProfile(){ alert("Profile functionality coming soon."); }
+
+/* ---------------- PASSION DASHBOARD ---------------- */
+function showPassionPostForm(){
+  const container=document.getElementById('passionDashboardContent');
+  container.innerHTML=`<div class="form-card">
+    <h2>Post Opportunity</h2>
+    <form id="passionPostForm">
+      <label>Title</label><input type="text" id="pp_post_title" required>
+      <label>Skills / Focus Area</label><input type="text" id="pp_post_skills" required>
+      <label>Duration</label><input type="text" id="pp_post_duration" required>
+      <label>Stipend / Benefits</label><input type="text" id="pp_post_stipend">
+      <label>Description</label><textarea id="pp_post_desc" required></textarea>
+      <label>Positions</label><input type="number" id="pp_post_positions" required>
+      <button type="submit">Post Opportunity</button>
+    </form>
+  </div>`;
+  document.getElementById('passionPostForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const post={ title:document.getElementById('pp_post_title').value,
+                 skills:document.getElementById('pp_post_skills').value,
+                 duration:document.getElementById('pp_post_duration').value,
+                 stipend:document.getElementById('pp_post_stipend').value,
+                 desc:document.getElementById('pp_post_desc').value,
+                 positions:document.getElementById('pp_post_positions').value,
+                 approved:false };
+    passionPosts.push(post);
+    document.getElementById('passionSuccess').classList.add('show');
+    setTimeout(()=>document.getElementById('passionSuccess').classList.remove('show'),2000);
+  });
+}
+function showPassionPostings(){
+  const container=document.getElementById('passionDashboardContent');
+  if(passionPosts.length===0){container.innerHTML="<p>No opportunities yet.</p>";return;}
+  container.innerHTML="";
+  passionPosts.forEach((p,i)=>{
+    const div=document.createElement('div');div.className='placement-card';
+    div.innerHTML=`<h3>${p.title}</h3>
+      <p>Skills: ${p.skills}</p>
+      <p>Duration: ${p.duration}</p>
+      <p>Stipend: ${p.stipend}</p>
+      <p>Positions: ${p.positions}</p>
+      <p>Description: ${p.desc}</p>`;
+    container.appendChild(div);
+  });
+}
+function showPassionProfile(){ alert("Profile functionality coming soon."); }
+
+/* ---------------- PLACEMENT DASHBOARD (Approve/Reject) ---------------- */
+function renderPlacementDashboard(){
+  const compCont=document.getElementById('companyPostsContainer');
+  const passCont=document.getElementById('passionPostsContainer');
+  compCont.innerHTML=""; passCont.innerHTML="";
+  companyPosts.forEach((p,i)=>{
+    const div=document.createElement('div');div.className='placement-card';
+    div.innerHTML=`<h3>${p.title}</h3><p>Skills: ${p.skills}</p><p>Duration: ${p.duration}</p><p>Stipend: ${p.stipend}</p><p>Positions: ${p.positions}</p><p>Description: ${p.desc}</p>
+    <div class="post-actions"><button class="small-btn approve-btn" onclick="approveCompany(${i})">Approve</button>
+    <button class="small-btn reject-btn" onclick="rejectCompany(${i})">Reject</button></div>`;
+    compCont.appendChild(div);
+  });
+  passionPosts.forEach((p,i)=>{
+    const div=document.createElement('div');div.className='placement-card';
+    div.innerHTML=`<h3>${p.title}</h3><p>Skills: ${p.skills}</p><p>Duration: ${p.duration}</p><p>Stipend: ${p.stipend}</p><p>Positions: ${p.positions}</p><p>Description: ${p.desc}</p>
+    <div class="post-actions"><button class="small-btn approve-btn" onclick="approvePassion(${i})">Approve</button>
+    <button class="small-btn reject-btn" onclick="rejectPassion(${i})">Reject</button></div>`;
+    passCont.appendChild(div);
+  });
+}
+function approveCompany(index){
+  companyPosts[index].approved=true;
+  approvedCompanyPosts.push(companyPosts[index]);
+  renderPlacementDashboard();
+  injectApprovedPostsToStudent();
+}
+function rejectCompany(index){ companyPosts.splice(index,1); renderPlacementDashboard(); }
+
+function approvePassion(index){
+  passionPosts[index].approved=true;
+  approvedPassionPosts.push(passionPosts[index]);
+  renderPlacementDashboard();
+  injectApprovedPostsToStudent();
+}
+function rejectPassion(index){ passionPosts.splice(index,1); renderPlacementDashboard(); }
+
+function showPlacementProfile(){ alert("Profile functionality coming soon."); }
+function scrollToPlacementSection(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+
+/* ---------- Integration: inject approved posts into Student UI (without changing student internals) ---------- */
+function injectApprovedPostsToStudent(){
+  const cont = document.getElementById('studentCompanyPostsContainer');
+  if(!cont) return;
+  cont.innerHTML = '';
+  approvedCompanyPosts.forEach((p, idx) => {
+    const card = document.createElement('div');
+    card.className = 'company-post-card';
+    card.style.backgroundColor = '#eef7fa';
+    card.style.padding = '14px 10px';
+    card.style.borderRadius = '8px';
+    card.style.display = 'flex';
+    card.style.flexDirection = 'column';
+    card.style.justifyContent = 'center';
+    card.innerHTML = `<h4 style="color:#051747;margin-bottom:6px;">${escapeHtml(p.title)}</h4>
+                      <p style="margin:4px 0;font-size:14px;color:#333">${escapeHtml(p.skills)}</p>
+                      <p style="margin:4px 0;font-size:14px;color:#333">${escapeHtml(p.duration)} • ${escapeHtml(p.stipend||'')}</p>
+                      <button class="apply-btn" style="margin-top:8px;background:#051747;color:#fff;padding:6px;border:none;border-radius:5px;cursor:pointer;"
+                        onclick="applyToPost(${idx}, 'company')">Apply</button>`;
+    cont.appendChild(card);
+  });
+  approvedPassionPosts.forEach((p, idx) => {
+    const card = document.createElement('div');
+    card.className = 'company-post-card';
+    card.style.backgroundColor = '#eef7fa';
+    card.style.padding = '14px 10px';
+    card.style.borderRadius = '8px';
+    card.style.display = 'flex';
+    card.style.flexDirection = 'column';
+    card.style.justifyContent = 'center';
+    card.innerHTML = `<h4 style="color:#051747;margin-bottom:6px;">${escapeHtml(p.title)}</h4>
+                      <p style="margin:4px 0;font-size:14px;color:#333">${escapeHtml(p.skills)}</p>
+                      <p style="margin:4px 0;font-size:14px;color:#333">${escapeHtml(p.duration)} • ${escapeHtml(p.stipend||'')}</p>
+                      <button class="apply-btn" style="margin-top:8px;background:#051747;color:#fff;padding:6px;border:none;border-radius:5px;cursor:pointer;"
+                        onclick="applyToPost(${idx}, 'passion')">Apply</button>`;
+    cont.appendChild(card);
+  });
+}
+
+/* ---------- When a student clicks Apply we need to:
+   - call the student's existing markApplied(...) to preserve UI behaviour (tracker),
+   - record the application in `students` array so Mentor can see it.
+*/
+function applyToPost(idx, type){
+  if(students.length === 0){
+    alert('Please register as a student first.');
+    return;
+  }
+  const student = students[students.length - 1];
+  let post;
+  let globalIdx;
+  if(type === 'company'){ post = approvedCompanyPosts[idx]; globalIdx = idx; }
+  else { post = approvedPassionPosts[idx]; globalIdx = idx; }
+  if(!post){ alert('Post not found'); return; }
+
+  student.applied.push({ title: post.title, source: type });
+
+  try {
+    if(typeof markApplied === 'function'){
+      markApplied('stu_step1');
+    }
+  } catch(err){
+    console.warn('markApplied call failed (function not found).', err);
+  }
+  renderMentorCards();
+  alert('Application submitted!');
+}
+
+/* ---------- Mentor rendering & actions (keeps mentor internals intact) ---------- */
+function renderMentorCards(){
+  const pendingContainer = document.getElementById('approvalCards');
+  const approvedContainer = document.getElementById('approvedCards');
+  const rejectedContainer = document.getElementById('rejectedCards');
+  if(!pendingContainer) return;
+
+  pendingContainer.innerHTML = ''; approvedContainer.innerHTML=''; rejectedContainer.innerHTML='';
+
+  const pendingApprovals = [];
+  students.forEach(s => {
+    s.applied.forEach(a => {
+      // ignore those already in approved/rejected arrays (naive approach — we check by name+title)
+      const alreadyApproved = (window.__mentorApproved || []).some(x=>x.name===s.name && x.appliedFor===a.title);
+      const alreadyRejected = (window.__mentorRejected || []).some(x=>x.name===s.name && x.appliedFor===a.title);
+      if(!alreadyApproved && !alreadyRejected){
+        pendingApprovals.push({ name: s.name, appliedFor: a.title, skills: '—' });
+      }
+    });
+  });
+
+  pendingApprovals.forEach((app, index) => {
+    const card = document.createElement('div'); card.className='approval-card';
+    card.style.background = '#E7E9F0'; card.style.color = '#081F62'; card.style.borderRadius='15px'; card.style.padding='1.5rem'; card.style.width='280px';
+    card.innerHTML = `<h3>${escapeHtml(app.name)}</h3>
+      <p><strong>Applied For:</strong> ${escapeHtml(app.appliedFor)}</p>
+      <p><strong>Skills:</strong> ${escapeHtml(app.skills)}</p>
+      <div class="btn-group" style="display:flex;gap:10px;justify-content:center;margin-top:10px;">
+        <button class="accept-btn" style="background:#21e6c1;color:#051747;flex:1;padding:8px;border-radius:6px;font-weight:bold;border:none;cursor:pointer;" onclick="mentorUpdateStatus('${escapeHtml(app.name)}','${escapeHtml(app.appliedFor)}','Accepted')">Accept</button>
+        <button class="reject-btn" style="background:#a00;color:#FEFEFE;flex:1;padding:8px;border-radius:6px;font-weight:bold;border:none;cursor:pointer;" onclick="mentorUpdateStatus('${escapeHtml(app.name)}','${escapeHtml(app.appliedFor)}','Rejected')">Reject</button>
+      </div>
+      <div style="margin-top:10px;text-align:center;">
+        <button style="padding:6px 10px;border-radius:6px;border:none;background:#081F62;color:#fff;cursor:pointer;" onclick="mentorViewStudent('${escapeHtml(app.name)}')">View Profile</button>
+      </div>`;
+    pendingContainer.appendChild(card);
+  });
+
+  if(window.__mentorApproved) window.__mentorApproved.forEach(app => {
+    const card = document.createElement('div'); card.className='approval-card';
+    card.innerHTML = `<h3>${escapeHtml(app.name)}</h3><p><strong>Applied For:</strong> ${escapeHtml(app.appliedFor)}</p><p><strong>Skills:</strong> ${escapeHtml(app.skills)}</p>`;
+    approvedContainer.appendChild(card);
+  });
+  if(window.__mentorRejected) window.__mentorRejected.forEach(app => {
+    const card = document.createElement('div'); card.className='approval-card';
+    card.innerHTML = `<h3>${escapeHtml(app.name)}</h3><p><strong>Applied For:</strong> ${escapeHtml(app.appliedFor)}</p><p><strong>Skills:</strong> ${escapeHtml(app.skills)}</p>`;
+    rejectedContainer.appendChild(card);
+  });
+}
+
+window.__mentorApproved = window.__mentorApproved || [];
+window.__mentorRejected = window.__mentorRejected || [];
+
+/* Called when Mentor clicks Accept/Reject — updates mentor side arrays and optionally moves student to placed (kept simple) */
+function mentorUpdateStatus(studentName, appliedFor, status){
+  const entry = { name: studentName, appliedFor: appliedFor, skills: '—' };
+  if(status === 'Accepted') {
+    window.__mentorApproved.push(entry);
+    const placedTbody = document.querySelector('#placedStudentsTable tbody');
+    if(placedTbody){
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${escapeHtml(studentName)}</td><td>${escapeHtml(appliedFor)}</td><td>${escapeHtml(appliedFor)}</td><td>✔ Placed</td>`;
+      placedTbody.appendChild(tr);
+    }
+  } else {
+    window.__mentorRejected.push(entry);
+    const unplacedTbody = document.querySelector('#unplacedStudentsTable tbody');
+    if(unplacedTbody){
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${escapeHtml(studentName)}</td><td>Unemployed</td><td>Unassigned</td><td>❌ Unplaced</td>`;
+      unplacedTbody.appendChild(tr);
+    }
+  }
+  renderMentorCards();
+}
+
+/* Mentor: view a student's dashboard/profile (opens studentDashboard and fills fields) */
+function mentorViewStudent(studentName){
+  const student = students.find(s=>s.name===studentName);
+  if(!student) { alert('Student not found'); return; }
+  navigateTo('studentDashboard');
+  document.getElementById('student_name_display').value = student.name;
+  document.getElementById('student_id_display').value = 'STU' + (Math.floor(Math.random()*900000)+100000);
+  // optionally update skills if student has any known data
+  document.getElementById('student_skills_display').value = student.skills || '—';
+  injectApprovedPostsToStudent();
+}
+
+/* Simple mentor UI helpers */
+function toggleProfile(){
+  const card = document.getElementById('mentorProfileCard');
+  if(card) card.style.display = card.style.display === 'block' ? 'none' : 'block';
+}
+function showSection(id){
+  document.querySelectorAll('#mentorDashboard .section').forEach(s=>s.style.display='none');
+  const el = document.getElementById(id==='approvals' ? 'approvalsSection' : (id==='approvedSection'?'approvedSection':'rejectedSection'));
+  if(el) el.style.display='block';
+}
+
+/* ---------- Student original functions (kept as provided) ---------- */
+function markApplied(stepId){
+  const steps = ["stu_step1","stu_step2","stu_step3","stu_step4","stu_step5","stu_step6"];
+  steps.forEach(s => {
+    const el = document.getElementById(s);
+    if(el) el.classList.remove('completed');
+  });
+  const selected = document.getElementById('stu_step1');
+  if(selected) selected.classList.add('completed');
+}
+
+function chatbotQuery(){
+  const input = document.getElementById('chatInput').value.toLowerCase();
+  const response = document.getElementById('chatResponse');
+  if(!response) return;
+  if(input.includes("skills") || input.includes(".pdf") || input.includes(".doc")) {
+    response.innerHTML = `
+      <p>Suggested skills & courses based on your resume:</p>
+      <ul>
+        <li><a href="https://www.coursera.org/courses?query=resume%20skills" target="_blank">Coursera - Resume Skills</a></li>
+        <li><a href="https://www.w3schools.com" target="_blank">W3Schools Courses</a></li>
+        <li><a href="https://www.udemy.com/topic/resume-writing/" target="_blank">Udemy Courses</a></li>
+      </ul>`;
+  } else {
+    response.innerHTML = "<p>Try asking: What skills should I add to my resume?</p>";
+  }
+}
+
+/* Student logout (go to main) */
+function studentLogout(){
+  if(confirm('Logout and return to main page?')) logoutToMain();
+}
+/* Mentor logout */
+function mentorLogout(){ if(confirm('Logout and return to main page?')) logoutToMain(); }
+
+/* ---------- small utils ---------- */
+function escapeHtml(unsafe){
+  if(!unsafe && unsafe !== 0) return '';
+  return String(unsafe)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+/* show main at load */
+hideAllPages();
+document.getElementById('mainPage').style.display = 'flex';
+currentPage = 'mainPage';
+</script>
+
+</body>
+</html>
+
